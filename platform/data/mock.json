@@ -307,70 +307,68 @@
             "marks": 6,
             "question": "A grayscale image has a histogram concentrated between values 80–180. After Process 1, the histogram spans 0–255. After Process 2, the histogram shows only two spikes at 0 and 255. Describe each process.",
             "steps": [
-              "<strong>Process 1:</strong> Histogram spread from narrow (80-180) to full range (0-255)",
-              "<strong>Name:</strong> This is CONTRAST STRETCHING (histogram stretching)",
-              "<strong>Formula:</strong> new = (old − 80) × 255/(180−80) = (old − 80) × 2.55",
-              "<strong>Process 2:</strong> All values collapsed to either 0 or 255 — only two spikes",
-              "<strong>Name:</strong> This is THRESHOLDING (binarization)",
-              "<strong>Formula:</strong> if pixel > threshold → 255, else → 0"
+              "<strong>Concept:</strong> Imagine a photo that looks 'washed out' or 'muddy'. The darkest shadow is only dark gray (80), and the brightest highlight is only light gray (180). It lacks 'pop'.",
+              "<strong>Process 1 (Contrast Stretching):</strong> This process grabs the darkest part (80) and pulls it down to pitch black (0). It grabs the brightest part (180) and stretches it up to blinding white (255). It stretches everything in between like a rubber band so the image finally 'pops'.",
+              "<strong>Process 2 (Thresholding):</strong> This process is like a very strict nightclub bouncer. There is no middle ground. The bouncer says: 'If you are bright, you become 100% white (255). If you are dark, you become 100% black (0).' It completely destroys all the gray shades, leaving only a harsh, two-color silhouette."
             ],
-            "answer": "Process 1: Contrast stretching — linearly maps [80,180] to [0,255]. Formula: new = (old−80) × 255/100. Process 2: Thresholding — pixels below threshold become 0, above become 255.",
-            "tip": "🎯 Name each process precisely and write the mathematical formula for contrast stretching."
+            "answer": "Process 1 is 'Contrast Stretching' (or Normalization). It linearly expands the narrow gray range to fill the entire available 0-255 spectrum, drastically improving image contrast. Process 2 is 'Thresholding'. It forces all pixels below a certain cutoff to become pure black (0) and all pixels above it to become pure white (255), creating a binary silhouette.",
+            "tip": "🎯 Contrast Stretching = Rubber band (improves the photo). Thresholding = Strict Bouncer (destroys the photo into a silhouette)."
           },
           {
             "part": "b",
             "marks": 7,
             "question": "Which process (contrast stretching vs thresholding) causes irreversible distortion? Explain with reference to information lost.",
             "steps": [
-              "<strong>Contrast stretching:</strong> GENERALLY REVERSIBLE — it's a linear one-to-one mapping",
-              "<strong>Why reversible:</strong> Knowing the original range [80,180], you can reverse: old = new/2.55 + 80",
-              "<strong>Minor caveat:</strong> Some information lost due to rounding (integer quantization)",
-              "<strong>Thresholding:</strong> IRREVERSIBLE — it's a many-to-one mapping",
-              "<strong>Why irreversible:</strong> Pixels at 81, 100, 130, 180 could ALL become 255",
-              "<strong>Information lost:</strong> Original values are permanently destroyed — no way to recover",
-              "<strong>Key term:</strong> This is a 'many-to-one' mapping (multiple inputs → same output)"
+              "<strong>The Rubber Band (Reversible):</strong> When you stretch a rubber band (Contrast Stretching), the points on the rubber band move apart, but they stay in the exact same order. Because it's perfectly organized math, we can always mathematically shrink the rubber band back to its original size. No information is lost.",
+              "<strong>The Bouncer (Irreversible):</strong> Imagine making a fruit smoothie. Can you un-blend the smoothie back into whole fruits? NO! Thresholding is like a blender. It forces 50 different shades of light gray to ALL become pure white (255). Because they were all crushed into the exact same number, the computer permanently 'forgets' what their original unique shades were.",
+              "<strong>The Math Term:</strong> We call the blender a <strong>'Many-to-One'</strong> mapping."
             ],
-            "answer": "Thresholding causes irreversible distortion — it's a many-to-one mapping where pixels at 81, 100, 130, 180 all become 255. Original values are permanently lost. Contrast stretching is generally reversible (one-to-one linear mapping).",
-            "tip": "🎯 Use the term 'many-to-one mapping' for thresholding vs 'one-to-one mapping' for stretching. This earns full marks."
+            "answer": "Thresholding causes irreversible distortion. It uses a 'many-to-one' mapping, meaning multiple different gray values (e.g., 180, 200, 220) are all crushed into a single output value (255). The original nuanced differences are permanently destroyed. Contrast stretching is a 'one-to-one' mathematical mapping and is generally reversible.",
+            "tip": "🎯 Use the exact phrase 'many-to-one mapping'. Grading rubrics look specifically for this exact phrase when asking why something is irreversible!"
           },
           {
             "part": "c",
             "marks": 6,
             "question": "A grayscale enhancement converts pixel value 100 using: new = (old − min) × 255 / (max − min), where min=50, max=200. Calculate the new value and explain the purpose.",
             "steps": [
-              "<strong>Step 1 — Substitute:</strong> new = (100 − 50) × 255 / (200 − 50)",
-              "<strong>Step 2 — Numerator:</strong> 50 × 255 = 12,750",
-              "<strong>Step 3 — Denominator:</strong> 200 − 50 = 150",
-              "<strong>Step 4 — Divide:</strong> 12,750 / 150 = <strong>85</strong>",
-              "<strong>Step 5 — New pixel value = 85</strong>",
-              "<strong>Step 6 — Purpose:</strong> This formula stretches pixel values from [50,200] to [0,255]",
-              "<strong>Step 7 — Benefit:</strong> Improves contrast by using the full intensity range available in 8-bit images"
+              "<strong>Concept:</strong> We are doing the 'Rubber Band' trick (Contrast Stretching) from Part A. We want to see exactly what happens to a pixel that is currently sitting at '100' on the brightness scale.",
+              "<strong>Step 1 — See what the formula is doing:</strong> The formula is just checking 'How far along the rubber band is this pixel?' and then moving it to the same spot on a bigger 0-255 rubber band.",
+              "<strong>Step 2 — Plug in the numbers:</strong>",
+              "  • Old pixel = 100",
+              "  • Min = 50",
+              "  • Max = 200",
+              "  • Formula: (100 - 50) × 255 / (200 - 50)",
+              "<strong>Step 3 — Do the math inside the brackets:</strong>",
+              "  • (50) × 255 / (150)",
+              "<strong>Step 4 — Finish it:</strong>",
+              "  • 50 × 255 = 12,750",
+              "  • 12,750 ÷ 150 = <strong>85</strong>",
+              "<strong>The Result:</strong> Our perfectly calculated new brightness is 85!"
             ],
-            "answer": "new = (100−50) × 255/(200−50) = 50 × 255/150 = 12750/150 = 85. Purpose: contrast stretching — maps [min,max] to [0,255], improving contrast.",
-            "tip": "🎯 Show each arithmetic step clearly. State that the purpose is contrast stretching to utilize the full 0-255 range."
+            "answer": "Calculation: new = (100−50) * 255 / (200−50) = 50 * 255 / 150 = 12750/150 = 85. The purpose of this formula is Contrast Stretching—it maps the original squeezed [50, 200] range to the full [0, 255] range to maximize visual contrast.",
+            "tip": "🎯 Show each arithmetic step clearly to prevent simple calculator errors. Always state the purpose explicitly (Contrast Stretching)."
           },
           {
             "part": "d",
             "marks": 6,
             "question": "A pixel has RGB values (188, 130, 95). Perform full saturation: remove the grey component and scale to maximum intensity. Show all steps.",
             "steps": [
-              "<strong>Step 1 — Find minimum:</strong> min(188, 130, 95) = <strong>95</strong>",
-              "<strong>Step 2 — Subtract minimum</strong> (removes grey/achromatic component):",
-              "  R = 188 − 95 = <strong>93</strong>",
-              "  G = 130 − 95 = <strong>35</strong>",
-              "  B = 95 − 95 = <strong>0</strong>",
-              "<strong>Step 3 — After removing grey:</strong> (93, 35, 0)",
-              "<strong>Step 4 — Find max of result:</strong> max(93, 35, 0) = 93",
-              "<strong>Step 5 — Scale factor:</strong> 255 / 93 ≈ <strong>2.742</strong>",
-              "<strong>Step 6 — Apply scaling:</strong>",
-              "  R = 93 × 2.742 = <strong>255</strong>",
-              "  G = 35 × 2.742 = <strong>96</strong>",
-              "  B = 0 × 2.742 = <strong>0</strong>",
-              "<strong>Step 7 — Result:</strong> RGB(255, 96, 0) — a vivid orange 🟠",
-              "<strong>Step 8 — Verify:</strong> One channel=0, one channel=255 → confirms full saturation ✓"
+              "<strong>Concept:</strong> Right now, the pixel has a mix of all three colors. Whenever Red, Green, and Blue mix equally, it creates 'white' or 'gray' light. This washes out the color, making it look pastel or muddy. To perfectly 'saturate' a color, we want to rip out all the gray/white wash, making it a pure, striking neon color.",
+              "<strong>Step 1 — Find the 'gray wash' (The Minimum):</strong> The smallest number in our mix is Blue (95). This means there is a 'base layer' of 95 Red + 95 Green + 95 Blue hiding inside our pixel. This creates a solid block of gray paint ruining our color!",
+              "<strong>Step 2 — Rip out the gray:</strong> We subtract that minimum (95) from everything.",
+              "  • R: 188 - 95 = 93",
+              "  • G: 130 - 95 = 35",
+              "  • B: 95 - 95 = 0 \n  <i>We successfully killed the gray! Our pixel is now (93, 35, 0).</i>",
+              "<strong>Step 3 — Find the new Max:</strong> Our new biggest number is Red (93).",
+              "<strong>Step 4 — Stretch it to the max! (Scale it):</strong> To make it as bright and saturated as literally possible, we need that dominant Red to hit the absolute ceiling (255). Since it's currently at 93, our multiplier is 255 ÷ 93 = 2.742.",
+              "<strong>Step 5 — Apply the stretching:</strong> Multiply our 'pure' colors by our 2.742 multiplier.",
+              "  • R: 93 × 2.742 = <strong>255</strong>",
+              "  • G: 35 × 2.742 = <strong>96</strong>",
+              "  • B: 0 × 2.742 = <strong>0</strong>",
+              "<strong>Conclusion:</strong> Our muddy, faded brown (188,130,95) has become a pure, striking, vividly bright Orange (255, 96, 0)!"
             ],
-            "answer": "Min=95. Subtract: (93,35,0). Scale: 255/93 ≈ 2.742. Final: (255, 96, 0) — vivid orange. Full saturation = at least one channel at 0 and one at 255.",
-            "tip": "🎯 Three clear steps: 1) Find min, 2) Subtract min from all, 3) Scale max to 255. State that full saturation means at least one channel at 0 and one at 255."
+            "answer": "1) Find the minimum component representing the gray light (Min = 95). 2) Subtract Min from all components to isolate pure hue: [188-95, 130-95, 95-95] = [93, 35, 0]. 3) Find the new maximum component (Max = 93). 4) Find the modifier to scale the max to 255: (255/93 = 2.742). 5) Multiply all components by 2.742: [93*2.742, 35*2.742, 0*2.742] = [255, 96, 0]. The result is a fully saturated vivid orange.",
+            "tip": "🎯 Full saturation always means at least one color component must hit 0, and at least one must hit 255! The steps are: Subtract Min → Find New Max → Multiply by (255/NewMax)."
           }
         ]
       }
