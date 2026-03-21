@@ -16,65 +16,80 @@
         "parts": [
           {
             "part": "a",
-            "marks": 8,
-            "question": "Using the string 'ina mina nami mina', construct a Huffman coding table. Show the frequency analysis, tree construction, and final binary codes for each character.",
+            "marks": 5,
+            "question": "1. Use Huffman method to encode the string 'ina mina nami mina' in Binary. Show the frequency analysis and tree construction.",
             "steps": [
-              "<strong>Step 1 — Count frequencies:</strong> Go through the string character by character: i=3, n=3, a=4, space=3, m=2 (total 18 characters including spaces)",
-              "<strong>Step 2 — Sort ascending:</strong> m(2), i(3), n(3), space(3), a(4)",
-              "<strong>Step 3 — Build tree:</strong> Combine two lowest: m(2)+i(3)=node(5). Then n(3)+space(3)=node(6). Then a(4)+node(5)=node(9). Then node(6)+node(9)=root(15)",
-              "<strong>Step 4 — Assign codes:</strong> Left=0, Right=1 at each branch. Read codes from root to leaf",
-              "<strong>Step 5 — Example codes:</strong> a=00, m=010, i=011, n=10, space=11 (exact codes depend on your tree structure)",
-              "<strong>Step 6 — Verify:</strong> Most frequent character 'a' gets the shortest code (2 bits). Least frequent 'm' gets longer code (3 bits). ✓"
+              "<strong>Step 1 — Count frequencies:</strong> i=4, n=4, a=4, m=3, space=3 (total 18 characters)",
+              "<strong>Step 2 — Sort ascending:</strong> m(3), space(3), i(4), n(4), a(4)",
+              "<strong>Step 3 — Build tree (bottom-up):</strong>",
+              "  • Combine m(3) + space(3) = node(6)",
+              "  • Combine i(4) + n(4) = node(8)",
+              "  • Combine a(4) + node(6) = node(10)",
+              "  • Combine node(8) + node(10) = root(18)",
+              "<strong>Step 4 — Assign codes (Left=0, Right=1):</strong>",
+              "  • i = 00",
+              "  • n = 01",
+              "  • a = 10",
+              "  • m = 110",
+              "  • space = 111"
             ],
-            "answer": "Frequency table: a(4), i(3), n(3), space(3), m(2). Build Huffman tree by repeatedly combining the two lowest-frequency nodes. Final coding table assigns shorter codes to more frequent characters. Example: a=00, n=10, space=11, i=010, m=011.",
-            "tip": "🎯 Always start by counting character frequencies carefully. Build the tree bottom-up, combining the two smallest frequencies first. Show the tree diagram for full marks."
+            "answer": "Frequencies: i(4), n(4), a(4), m(3), space(3). Example coding: i=00, n=01, a=10, m=110, space=111.",
+            "tip": "🎯 The most common mistake is miscounting characters. Double-check your counts before building the tree. Ensure shorter codes go to more frequent characters."
           },
           {
             "part": "b",
-            "marks": 7,
-            "question": "Encode the string 'ina mina nami mina' using your Huffman codes. Calculate the compression ratio compared to 8-bit ASCII encoding.",
+            "marks": 5,
+            "question": "Write the binary result using your Huffman codes, and calculate the compression ratio compared to 8-bit ASCII.",
             "steps": [
-              "<strong>Step 1 — Original size:</strong> 18 characters × 8 bits = 144 bits",
-              "<strong>Step 2 — Encode each character:</strong> i=010, n=10, a=00, space=11, m=011, i=010, n=10, a=00...",
-              "<strong>Step 3 — Full encoding:</strong> 010·10·00·11·011·010·10·00·11·10·00·011·010·11·011·010·10·00",
-              "<strong>Step 4 — Count encoded bits:</strong> 3+2+2+2+3+3+2+2+2+2+2+3+3+2+3+3+2+2 = 43 bits",
-              "<strong>Step 5 — Compression ratio:</strong> = Original / Compressed = 144 / 43 ≈ 3.35:1",
-              "<strong>Step 6 — Space saving:</strong> = (144−43)/144 × 100 = 70.1% reduction"
+              "<strong>Step 1 — Original size (ASCII):</strong> 18 characters × 8 bits = 144 bits",
+              "<strong>Step 2 — Encode string 'ina mina nami mina':</strong>",
+              "  i(00) n(01) a(10) _(111) m(110) i(00) n(01) a(10) _(111) n(01) a(10) m(110) i(00) _(111) m(110) i(00) n(01) a(10)",
+              "<strong>Step 3 — Full Binary Result:</strong> 000110111110000110111011011000111110000110",
+              "<strong>Step 4 — Calculate total bits:</strong> (12 chars × 2 bits) + (6 chars × 3 bits) = 24 + 18 = 42 bits",
+              "<strong>Step 5 — Compression ratio:</strong> Original / Compressed = 144 / 42 ≈ 3.43:1"
             ],
-            "answer": "Original: 18 × 8 = 144 bits. Huffman encoded: ~43 bits. Compression ratio ≈ 3.35:1, achieving about 70% space saving.",
+            "answer": "Encoded string is 42 bits long. Compression ratio is 144/42 = 3.43:1 (a 70.8% reduction in size).",
             "tip": "🎯 Show your working clearly. State the formula: compression ratio = original_size / compressed_size."
           },
           {
             "part": "c",
-            "marks": 5,
-            "question": "Apply LZW compression to the string 'ABABABA'. Show the dictionary building process and the output codes at each step.",
+            "marks": 10,
+            "question": "2. Use LZW coding method to compress the same string 'ina mina nami mina'.",
             "steps": [
-              "<strong>Step 1 — Initialize dictionary:</strong> A=0, B=1",
-              "<strong>Step 2 — Read 'A', look ahead 'B':</strong> 'AB' not in dict → Output <code>0</code> (A), Add AB=2",
-              "<strong>Step 3 — Read 'B', look ahead 'A':</strong> 'BA' not in dict → Output <code>1</code> (B), Add BA=3",
-              "<strong>Step 4 — Read 'A', look ahead 'B':</strong> 'AB' IS in dict → Continue. 'ABA' not in dict → Output <code>2</code> (AB), Add ABA=4",
-              "<strong>Step 5 — Read 'A', no more input:</strong> → Output <code>0</code> (A)",
-              "<strong>Step 6 — Final output:</strong> [0, 1, 2, 0] — 4 codes instead of 7 characters"
+              "<strong>LZW Algorithm steps based on lecture slides format:</strong>",
+              "String table initialized with single characters (ASCII).",
+              "<table style='width:100%; text-align:left; border-collapse:collapse; margin-top:10px; font-size: 0.9rem;'>",
+              "<tr><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>string</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>codeword</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>representing</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>output code</th></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>in</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>256</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>i</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>105</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>na</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>257</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>n</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>110</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>258</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>97</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>32</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>260</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>109</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>in</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>256</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_n</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>262</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>258</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>nam</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>263</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>na</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>257</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>264</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>260</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>265</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td></tr>",
+              "</table>",
+              "<strong>Note:</strong> '_' represents the space character (ASCII 32). The final output comprises 11 codes."
             ],
-            "answer": "Initial dict: A=0, B=1. Process: Output 0(A), add AB=2. Output 1(B), add BA=3. Output 2(AB), add ABA=4. Output 0(A). Final codes: [0, 1, 2, 0].",
-            "tip": "🎯 LZW grows the dictionary dynamically. Always try to find the longest string already in the dictionary before outputting a code."
+            "answer": "Final Output Codes: 105, 110, 97, 32, 109, 256, 258, 257, 260, 259, 261.",
+            "tip": "🎯 Draw out the table exactly like you saw in the lecture slides! P+C = string, P = representing, and output code is the value for P."
           },
           {
             "part": "d",
             "marks": 5,
-            "question": "Discuss the advantages and disadvantages of Huffman coding versus LZW compression.",
+            "question": "3. Discuss the advantages and disadvantages of using Huffman coding method to compress this string.",
             "steps": [
-              "<strong>Huffman ✅:</strong> Optimal prefix codes for known symbol frequencies",
-              "<strong>Huffman ✅:</strong> Simple to decode (follow binary tree from root)",
-              "<strong>Huffman ❌:</strong> Requires pre-scan to compute frequencies (two-pass algorithm)",
-              "<strong>Huffman ❌:</strong> Must transmit the code table with the compressed data",
-              "<strong>LZW ✅:</strong> Single-pass algorithm (no need to pre-scan data)",
-              "<strong>LZW ✅:</strong> Dictionary built dynamically — no need to transmit it separately",
-              "<strong>LZW ❌:</strong> Requires more memory for dictionary storage",
-              "<strong>LZW ❌:</strong> Less efficient for very short strings (dictionary overhead)"
+              "<strong>Advantage 1:</strong> Huffman provides the theoretically optimal prefix code for this specific string based on true character probabilities.",
+              "<strong>Advantage 2:</strong> Decoding is very fast and unambiguous due to the prefix-free binary tree structure.",
+              "<strong>Disadvantage 1:</strong> Requires TWO passes over the data (one to count frequencies 'ina mina...', one to encode).",
+              "<strong>Disadvantage 2:</strong> The overhead of storing/transmitting the Huffman dictionary (the tree itself) might be larger than the compressed data for a short string like this (18 chars).",
+              "<strong>Contrast with LZW:</strong> LZW automatically builds the dictionary on the fly in a single pass without needing to calculate frequencies first."
             ],
-            "answer": "Huffman: Optimal for known frequencies, simple decoding, but requires two passes and code table must be transmitted. LZW: Single-pass, adaptive, dictionary not transmitted, but needs more memory and has overhead for short inputs. Both are lossless.",
-            "tip": "🎯 Structure your answer: 2 advantages and 2 disadvantages for each method. Use a comparison table format."
+            "answer": "Advantages: Optimal prefix codes, simple decoding tree. Disadvantages: Requires two passes over data (freq count then encode), overhead of transmitting the tree is inefficient for short strings.",
+            "tip": "🎯 Keep your answer focused on the specific context: short string compression. The overhead of transmitting the tree is a major disadvantage for tiny files."
           }
         ]
       },
