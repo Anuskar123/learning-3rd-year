@@ -10,8 +10,8 @@
         "title": "Question 1: Lossless Encoding",
         "marks": 25,
         "slides": [
-          { "src": "./images/q1_huffman_tree.png", "caption": "PDF Slide: Huffman Coding Tree Example" },
-          { "src": "./images/q1_lzw_table.png", "caption": "PDF Slide: LZW Compression Step-by-Step Table" }
+          { "src": "./images/q1_huffman_custom_tree.png", "caption": "Actual Solution: Huffman Tree for 'ina mina nami mina'" },
+          { "src": "./images/q1_lzw_table.png", "caption": "Reference Slide: LZW Compression Step-by-Step Table" }
         ],
         "parts": [
           {
@@ -110,6 +110,7 @@
         "title": "Question 2: Spatial Filtering",
         "marks": 25,
         "slides": [
+          { "src": "./images/q2_spatial_math_custom.png", "caption": "Actual Solution: Visualizing 3x3 Grid Multiplication" },
           { "src": "./images/q2_correlation_kernel.png", "caption": "PDF Slide: Spatial Filtering with Correlation Kernel" },
           { "src": "./images/q2_spatial_filtering.png", "caption": "PDF Slide: Spatial Filtering Process" },
           { "src": "./images/q2_gaussian_filter.png", "caption": "PDF Slide: Weighted Smoothing (Gaussian) Filters" },
