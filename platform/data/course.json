@@ -386,44 +386,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A 4K photo looks sharper than a Full HD photo on the same screen. What is the main reason?",
-              "answer": "4K has a higher resolution (more pixels), so it stores more detail that can be displayed when the screen supports it."
+              "question": "A camera captures a 4000×3000 image using 24-bit colour. Calculate the uncompressed file size in megabytes. Then explain how JPEG compression would reduce this and what trade-off is involved.",
+              "answer": "Total pixels = 4000 × 3000 = 12,000,000. At 24 bits (3 bytes) per pixel: 12,000,000 × 3 = 36,000,000 bytes = 36 MB. JPEG uses lossy compression (DCT-based) to reduce this significantly (e.g., to 2–5 MB), but it discards high-frequency detail. The trade-off is file size vs image quality — repeated saves degrade the image further."
             },
             {
-              "question": "A designer saves a logo as JPEG and it looks blurry. What format should be used and why?",
-              "answer": "Use PNG or SVG. PNG is lossless and keeps edges sharp; SVG is vector and scales perfectly."
+              "question": "An 8-bit grayscale image can represent 256 intensity levels. If you reduce the bit depth to 4 bits, how many levels remain? Discuss the visual effect of this reduction and name the artefact it produces.",
+              "answer": "4 bits = 2⁴ = 16 intensity levels. The image shows visible stepping between brightness levels instead of smooth gradients. This artefact is called banding (or false contouring). Areas with subtle gradients (sky, skin) are most affected."
             },
             {
-              "question": "A 12MP camera photo is downsampled to 1080p. What changes?",
-              "answer": "Resolution drops (fewer pixels), which reduces detail and file size."
+              "question": "A Full HD display (1920×1080) has a screen diagonal of 24 inches. Calculate its pixel density (PPI). Then explain why a phone with the same resolution on a 6-inch screen looks much sharper.",
+              "answer": "Screen width in pixels = 1920, height = 1080. Diagonal in pixels = √(1920² + 1080²) = √(3,686,400 + 1,166,400) = √4,852,800 ≈ 2203 pixels. PPI = 2203 / 24 ≈ 91.8 PPI. On a 6-inch phone: PPI = 2203 / 6 ≈ 367 PPI. The phone packs 4× more pixels per inch, so individual pixels are invisible and edges appear sharper."
             },
             {
-              "question": "Why does a low‑resolution image look pixelated when zoomed?",
-              "answer": "Pixels are stretched, revealing the blocky grid because there isn’t enough detail."
+              "question": "Discuss the advantages and disadvantages of using PNG format versus JPEG format for storing a photograph and a logo with text. Which format is better for each use case and why?",
+              "answer": "Photograph: JPEG is better — lossy compression suits continuous-tone images with gradual colour changes, producing small files with acceptable quality. PNG would be unnecessarily large. Logo with text: PNG is better — lossless compression preserves sharp edges and flat colours. JPEG would introduce compression artefacts (ringing, blurring) around sharp edges. Advantage of PNG: perfect quality, supports transparency. Disadvantage: large file size for photos. Advantage of JPEG: small files. Disadvantage: quality loss, no transparency, poor on sharp edges."
             },
             {
-              "question": "Which is better for screenshots of text: PNG or JPEG?",
-              "answer": "PNG, because it preserves sharp edges without compression artifacts."
-            },
-            {
-              "question": "An image is 3000×2000. How many total pixels is that?",
-              "answer": "6,000,000 pixels (3,000 × 2,000)."
-            },
-            {
-              "question": "Why do phone photos take more storage than old camera photos?",
-              "answer": "Higher resolution, higher bit depth, and less compression create larger files."
-            },
-            {
-              "question": "When would BMP be a bad choice?",
-              "answer": "When file size matters, because BMP is uncompressed and very large."
-            },
-            {
-              "question": "Why are GIFs poor for full‑color photos?",
-              "answer": "GIF supports only 256 colors, so gradients and rich colors band."
-            },
-            {
-              "question": "What does increasing bit depth improve?",
-              "answer": "More possible colors and smoother gradients, but larger file sizes."
+              "question": "A satellite image has a resolution of 10,000×8,000 pixels at 48-bit colour (16 bits per channel). Calculate the raw file size. Then explain whether lossless or lossy compression is more appropriate and why.",
+              "answer": "Total pixels = 80,000,000. At 48 bits (6 bytes) per pixel: 80,000,000 × 6 = 480,000,000 bytes = 480 MB. Lossless compression (e.g., TIFF with LZW, or PNG) is more appropriate because satellite imagery is used for scientific analysis — any lossy artefact could alter measured values and produce incorrect results."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> A digital image is a 2D grid of pixels. Each pixel stores color values, and the total number of pixels defines the resolution.<br><br><strong>Resolution:</strong> Resolution is width × height (e.g., 1920 × 1080). More pixels mean more detail but larger files. Pixel density (PPI/DPI) affects print sharpness and screen clarity.<br><br><strong>Formats:</strong> JPEG is lossy (small size, some detail loss). PNG is lossless (larger but sharp). GIF has limited colors and supports animation. BMP is uncompressed and very large.<br><br><strong>Color Depth:</strong> Bit depth controls how many colors are possible. 24‑bit RGB equals 16.7 million colors. Higher bit depth reduces banding in gradients but increases file size."
@@ -465,44 +445,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A photo looks too yellow under indoor lighting. Which adjustment is most appropriate?",
-              "answer": "White balance. Reduce the warm/yellow cast by boosting blue or reducing red/yellow."
+              "question": "A pixel has RGB values (200, 50, 180). Convert this to grayscale using the weighted formula: Gray = 0.299R + 0.587G + 0.114B. Show your working. Then explain why green is weighted highest.",
+              "answer": "Gray = 0.299×200 + 0.587×50 + 0.114×180 = 59.8 + 29.35 + 20.52 = 109.67 ≈ 110. Green has the highest weight (0.587) because human vision is most sensitive to green wavelengths. This weighted formula preserves perceived brightness better than a simple average (which would give (200+50+180)/3 = 143.3 — too bright)."
             },
             {
-              "question": "Why does RGB(128, 128, 128) look gray?",
-              "answer": "All three channels are equal, so there is no color dominance. That produces a neutral gray."
+              "question": "RGB(255, 255, 0) and CMYK(0, 0, 1, 0) both represent yellow. Explain the difference between additive and subtractive colour mixing. Why does the same colour need different values in each system?",
+              "answer": "Additive (RGB): Light is combined. R+G=Yellow because red and green light together stimulate the eye as yellow. All channels at max = white. Used by screens. Subtractive (CMYK): Inks absorb light. Yellow ink absorbs blue and reflects red+green. All inks at max = near-black. Used in printing. Different values are needed because they model opposite physical processes — emitting vs absorbing light."
             },
             {
-              "question": "You need to isolate the color range of a red object. Which model is easier than RGB?",
-              "answer": "HSV, because hue directly represents color and is easier to threshold."
+              "question": "A photograph printed in CMYK looks duller than on an RGB screen. Discuss at least three technical reasons for this mismatch.",
+              "answer": "1) Gamut difference: RGB monitors have a wider colour gamut than CMYK printers, so vivid screen colours cannot be reproduced in print. 2) Additive vs subtractive: Screens emit light (brighter), while paper reflects it (dimmer). 3) Paper quality: Ink absorption varies by paper type, further reducing vibrancy. 4) Profile mismatch: Without ICC profiles, colour values are interpreted differently by each device. 5) Black generation: The K channel in CMYK affects shadow depth and can muddy colours if not calibrated."
             },
             {
-              "question": "A printer output looks dull compared to the screen. Why?",
-              "answer": "Screens use additive RGB and have wider gamut; printers use subtractive CMYK with a smaller gamut."
+              "question": "A computer vision system needs to detect red traffic signs in varying lighting. Explain why converting from RGB to HSV makes this task easier. What range of Hue values would you use for red?",
+              "answer": "In RGB, red appears as different combinations depending on lighting (shadows, overcast, sunlight). In HSV, hue directly encodes colour regardless of brightness (Value) or intensity (Saturation). Red has Hue ≈ 0–10° and 170–180° (it wraps around the colour wheel). By thresholding only the Hue channel, the system can detect red objects robustly even when Value changes due to lighting."
             },
             {
-              "question": "Why does a grayscale image still keep detail?",
-              "answer": "It preserves luminance (brightness) values, which carry most structural detail."
-            },
-            {
-              "question": "What happens if you set saturation to 0 in HSV?",
-              "answer": "The image becomes grayscale because all color intensity is removed."
-            },
-            {
-              "question": "Why is green often weighted more in grayscale conversion?",
-              "answer": "Human vision is most sensitive to green, so weighted formulas preserve perceived brightness."
-            },
-            {
-              "question": "Which color model is best for print workflows?",
-              "answer": "CMYK, because it matches ink absorption behavior."
-            },
-            {
-              "question": "Why is RGB called additive?",
-              "answer": "Adding light from red, green, and blue channels increases brightness toward white."
-            },
-            {
-              "question": "A designer wants to adjust “brightness” without changing hue. Which model helps?",
-              "answer": "HSV or HSL, because brightness/lightness is a separate component."
+              "question": "Given a pixel with HSV values H=120°, S=100%, V=80%, determine what colour this represents. Then describe what happens step by step if you reduce S to 0% while keeping H and V constant.",
+              "answer": "H=120° is green on the colour wheel. S=100% means fully saturated (pure green). V=80% means 80% brightness (not maximum). This produces a vivid but slightly dark green. If S is reduced to 0%: the colour loses all chrominance. At S=0%, the result is a neutral gray with brightness determined by V (80%), regardless of Hue. The pixel becomes gray at ~204 intensity (0.8 × 255). This demonstrates that saturation controls how 'colourful' the pixel is."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> RGB is the additive color model used by screens. R=G=B gives grayscale; R=G=B=255 is white and 0 is black.<br><br><strong>HSV/HSL:</strong> HSV separates color (Hue), intensity (Saturation), and brightness (Value), making editing easier for humans. HSL uses Lightness instead of Value and can feel more intuitive for balancing tones.<br><br><strong>CMYK:</strong> CMYK is subtractive and used for printing. It models ink absorption rather than light emission and has a smaller gamut than most displays.<br><br><strong>Grayscale:</strong> Grayscale can be created by averaging RGB or using weighted values that reflect higher sensitivity to green. This preserves perceived brightness and detail."
@@ -544,44 +504,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A photo looks noisy in low light. Which two steps would you apply first?",
-              "answer": "Apply noise reduction (e.g., Gaussian blur or denoising) and then adjust contrast to recover detail."
+              "question": "Given a 3×3 pixel neighbourhood with values [10,20,30; 40,50,60; 70,80,90], apply a 3×3 mean filter. Calculate the new centre pixel value and explain the visual effect on the image.",
+              "answer": "Mean filter: sum all 9 values and divide by 9. Sum = 10+20+30+40+50+60+70+80+90 = 450. New centre value = 450/9 = 50. In this case the centre pixel stays at 50 because the values are symmetric. For non-symmetric neighbourhoods, the result differs. Visual effect: the image becomes smoother/blurred — sharp edges and fine details are softened as each pixel becomes the average of its neighbours."
             },
             {
-              "question": "Your image looks flat. What technique can spread pixel values to improve contrast?",
-              "answer": "Histogram equalization. It redistributes values to use the full intensity range."
+              "question": "A grayscale image has a histogram concentrated between values 80–180. After Process 1, the histogram spans 0–255. After Process 2, only values 0 and 255 remain. Describe each process in detail and discuss which one causes irreversible distortion.",
+              "answer": "Process 1: Contrast stretching (histogram stretching). It linearly maps the original range [80, 180] to [0, 255] using the formula: new = (old - 80) × 255/(180-80) = (old - 80) × 2.55. This is generally reversible since the mapping is linear and invertible. Process 2: Thresholding (binarization). Pixels below a threshold → 0, above → 255. This is irreversible because all original intensity information is lost — many different values collapse to just 0 or 255. Process 2 causes irreversible distortion."
             },
             {
-              "question": "Edges look too soft after denoising. What should you try?",
-              "answer": "Apply mild sharpening or use edge‑preserving denoising."
+              "question": "A Sobel edge detection filter uses two 3×3 kernels: Gx = [[-1,0,1],[-2,0,2],[-1,0,1]] and Gy = [[-1,-2,-1],[0,0,0],[1,2,1]]. Given pixel values [100,100,100; 100,100,200; 100,100,200], calculate Gx for the centre pixel. What does a high Gx value indicate?",
+              "answer": "Gx = (-1×100)+(0×100)+(1×100)+(-2×100)+(0×100)+(2×200)+(-1×100)+(0×100)+(1×200) = -100+0+100-200+0+400-100+0+200 = 300. A high Gx value indicates a strong vertical edge (brightness changes horizontally). The gradient magnitude shows edge strength; direction shows edge orientation."
             },
             {
-              "question": "A blur filter removed detail you needed. What alternative could you use?",
-              "answer": "Use a smaller kernel or a bilateral filter to preserve edges."
+              "question": "Discuss the differences between lossy and lossless compression. For each type, give two file formats and two real-world scenarios where that type is essential. Explain what happens if you use the wrong type.",
+              "answer": "Lossy (JPEG, MP3): Discards data humans are less likely to notice. Essential for: web photos (bandwidth), video streaming (real-time delivery). If used for medical X-rays, subtle diagnostic details could be destroyed. Lossless (PNG, FLAC): Preserves all original data perfectly. Essential for: medical imaging (diagnostic accuracy), archival storage (legal records). If used for web photos, files would be 5-10× larger, causing slow loading and wasted bandwidth."
             },
             {
-              "question": "Why is compression important for streaming video?",
-              "answer": "It reduces bandwidth and storage requirements while keeping quality acceptable."
-            },
-            {
-              "question": "You want to highlight object boundaries. Which filter helps?",
-              "answer": "Edge detection filters like Sobel or Canny."
-            },
-            {
-              "question": "A photo is too dark overall. Should you raise brightness or contrast first?",
-              "answer": "Start with brightness to lift midtones, then adjust contrast for depth."
-            },
-            {
-              "question": "When is lossless compression required?",
-              "answer": "When every pixel matters, like medical imaging or archival files."
-            },
-            {
-              "question": "What does histogram equalization do to a washed‑out image?",
-              "answer": "It increases contrast by spreading pixel intensities across the full range."
-            },
-            {
-              "question": "Why can sharpening increase noise?",
-              "answer": "Sharpening amplifies high‑frequency details, which can also amplify noise."
+              "question": "An image has a histogram showing all pixels clustered at intensity 200–220. Applying histogram equalization spreads values across 0–255. However, minor noise at intensity 10–15 gets amplified. Explain this side effect and suggest an alternative approach.",
+              "answer": "Histogram equalization maps each intensity based on its cumulative distribution. Since most pixels are at 200–220, those get spread across a wide range (good). But the few noise pixels at 10–15 also get their own mapped range, amplifying their visibility. Alternative: Contrast-Limited Adaptive Histogram Equalization (CLAHE), which limits amplification in each local tile, or manual contrast stretching focused only on the 200–220 range, ignoring outlier noise pixels."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Enhancement improves visibility of details and makes images easier to analyze or view.<br><br><strong>Filters:</strong> Convolution applies a kernel to each pixel. Blur averages neighbors; sharpen emphasizes differences. Edge detection highlights boundaries for segmentation or feature detection.<br><br><strong>Histogram:</strong> A histogram shows pixel intensity distribution. Equalization spreads values to increase contrast in low‑contrast images.<br><br><strong>Compression:</strong> Lossy compression (JPEG) reduces size by discarding detail; lossless (PNG) preserves all pixels. Choose based on whether accuracy or size is more important.<br><br><strong>Noise:</strong> Low light and sensors introduce noise. Denoising improves clarity but may soften edges, so it’s often balanced with sharpening."
@@ -719,44 +659,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "Why is green usually detected more easily than red in human vision?",
-              "answer": "Human eyes have more M-cones (green-sensitive) and peak sensitivity near green wavelengths. This makes green appear brighter and easier to detect than red at the same intensity."
+              "question": "The human eye has three cone types: S (peak ~420nm), M (peak ~530nm), and L (peak ~560nm). A light source emits equally at 530nm and 560nm but nothing else. What colour would a human perceive and why? What would happen if the S cones were stimulated equally too?",
+              "answer": "With only M and L cones stimulated equally, the brain interprets this as yellow (similar to how R+G=Yellow in displays). If S cones were also stimulated equally, all three cone types would fire similarly, and the brain would perceive white light. This demonstrates that colour perception depends on the ratio of cone responses, not the actual wavelength composition."
             },
             {
-              "question": "A dashboard uses only red and green to show status. What accessibility problem might occur?",
-              "answer": "Red-green color blindness can prevent users from distinguishing the statuses. Use icons, labels, or patterns in addition to color."
+              "question": "Approximately 8% of males have red-green colour blindness. Explain the biological cause, name the two subtypes, and discuss why females are much less affected (~0.5%).",
+              "answer": "Red-green colour blindness is caused by defective or missing M or L cone photopigments. Protanopia: missing/defective L cones (red-blind). Deuteranopia: missing/defective M cones (green-blind). The genes for these photopigments are on the X chromosome. Males have only one X, so a single defective gene causes colour blindness. Females have two X chromosomes — the functional copy on the other X can compensate, making them carriers without symptoms."
             },
             {
-              "question": "Why do traffic lights keep a fixed vertical order?",
-              "answer": "It helps colorblind users rely on position when color is ambiguous."
+              "question": "Two different light spectra appear identical to the human eye (metamerism). Explain how this is possible with an example, and discuss why this creates problems for colour-critical industries like textile manufacturing.",
+              "answer": "Metamerism occurs when two physically different spectral distributions produce identical S, M, L cone responses. Example: a pure 580nm yellow light and a mixture of 540nm + 620nm can both appear yellow. Problem for textiles: fabric dyed with different chemicals may match under store fluorescent lighting but clash under daylight because the spectral distributions differ. The metameric match breaks when illumination changes."
             },
             {
-              "question": "Why does green appear brighter than red at the same intensity?",
-              "answer": "The human eye is most sensitive to green wavelengths, so it appears brighter."
+              "question": "The luminosity function (V(λ)) peaks at 555nm (green). Explain what this means practically. If two LEDs — one green (555nm) and one blue (450nm) — emit the same optical power (10mW), which appears brighter to a human and by approximately how much?",
+              "answer": "The luminosity function describes the eye's brightness sensitivity per wavelength. At 555nm, sensitivity is maximum (V=1.0). At 450nm, V≈0.038. Both LEDs emit 10mW, but perceived brightness (luminous flux) = power × V(λ). Green: 10 × 1.0 = 10 relative units. Blue: 10 × 0.038 = 0.38 relative units. The green LED appears approximately 26× brighter than the blue, despite equal power output."
             },
             {
-              "question": "What causes afterimages after staring at a bright color?",
-              "answer": "Cone fatigue. The overstimulated cones temporarily reduce sensitivity, creating a complementary afterimage."
-            },
-            {
-              "question": "Why should you avoid red/green-only charts?",
-              "answer": "They are difficult for red‑green colorblind users; use labels or patterns too."
-            },
-            {
-              "question": "Why are night-vision displays often green?",
-              "answer": "Green is perceived as brighter and the eye distinguishes more shades of green."
-            },
-            {
-              "question": "What is metamerism in simple terms?",
-              "answer": "Different light spectra can appear the same color because they stimulate cones similarly."
-            },
-            {
-              "question": "How can you design a colorblind-safe UI?",
-              "answer": "Use contrast, shapes, labels, and avoid relying solely on color."
-            },
-            {
-              "question": "Why is contrast more important than color alone?",
-              "answer": "Contrast improves readability for all users, including those with color vision deficiencies."
+              "question": "A designer creates an interface using red (#FF0000) for errors and green (#00FF00) for success. A user with deuteranopia reports they cannot distinguish the two. Propose a complete redesign that maintains the error/success distinction for all users, with specific colour choices and additional cues.",
+              "answer": "Replace red/green with colours distinguishable by deuteranopes: use orange (#E67E22) for errors and blue (#2980B9) for success. Add shape cues: ✗ icon for errors, ✓ for success. Add text labels ('Error', 'Success'). Use distinct fill patterns or border styles. Ensure minimum 4.5:1 contrast ratio against background. Test with colour blindness simulation tools (e.g., Coblis). Never rely on colour alone to convey meaning."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Human color perception depends on three cone types: S (blue), M (green), and L (red). The brain compares their signals to create color.<br><br><strong>Sensitivity:</strong> Vision peaks around green wavelengths, making green appear brighter than red or blue at the same intensity. This is why green is used in night‑vision and instrumentation.<br><br><strong>Color Blindness:</strong> Red‑green color blindness is most common. Avoid using red/green alone; pair with icons, labels, or patterns.<br><br><strong>Metamerism:</strong> Different wavelength mixtures can appear identical if they stimulate cones similarly—important in display and lighting design.<br><br><strong>Design Tip:</strong> Use contrast, shape, and labels to communicate information reliably for all viewers."
@@ -798,44 +718,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A designer’s colors look different on another screen. What caused this and how can it be fixed?",
-              "answer": "RGB is device-dependent. Use color management with ICC profiles and calibrate displays for consistent output."
+              "question": "Convert RGB(255, 0, 128) to HSV colour space. Show all working steps. Explain why HSV is more useful than RGB for colour selection in design tools.",
+              "answer": "Step 1: Normalize to [0,1]: R'=1.0, G'=0.0, B'=0.502. Step 2: Cmax=1.0(R), Cmin=0.0(G), Δ=1.0. Step 3: Hue = 60° × ((G'-B')/Δ mod 6) = 60° × ((0-0.502)/1 mod 6) = 60° × (-0.502+6) = 60° × 5.498 = 329.9° ≈ 330°. Step 4: Saturation = Δ/Cmax = 1.0/1.0 = 100%. Step 5: Value = Cmax = 100%. Result: HSV(330°, 100%, 100%). This is a fully saturated hot pink. HSV is more useful because Hue directly controls colour (rotate wheel), Saturation controls vividness, and Value controls brightness — matching human intuition."
             },
             {
-              "question": "Why is LAB preferred for measuring color difference?",
-              "answer": "LAB is perceptually uniform, so equal distances reflect similar perceived differences."
+              "question": "A photographer shoots in Adobe RGB colour space but uploads to a website that uses sRGB. The colours appear washed out. Explain technically why this happens and describe two solutions.",
+              "answer": "Adobe RGB has a wider gamut than sRGB. If the browser interprets the Adobe RGB values as sRGB without conversion, it maps them to wrong positions in the smaller gamut — saturated colours get compressed, appearing dull/washed out. Solutions: 1) Convert to sRGB with an ICC-aware application before uploading — this remaps colours to fit the sRGB gamut correctly. 2) Embed the ICC profile in the image file so colour-aware browsers can interpret it correctly."
             },
             {
-              "question": "Why does the same RGB value appear different on two monitors?",
-              "answer": "Different monitor gamuts and calibration cause color shifts."
+              "question": "LAB colour space has three components: L (lightness 0-100), a (green→red, -128 to +127), b (blue→yellow, -128 to +127). Two colours have LAB values (50, 20, -30) and (50, 25, -25). Calculate the colour difference ΔE using the Euclidean formula. What does this value mean perceptually?",
+              "answer": "ΔE = √((L₂-L₁)² + (a₂-a₁)² + (b₂-b₁)²) = √((50-50)² + (25-20)² + (-25-(-30))²) = √(0 + 25 + 25) = √50 ≈ 7.07. Perceptual interpretation: ΔE < 1: imperceptible. ΔE 1-2: barely noticeable. ΔE 2-10: noticeable. ΔE > 10: clearly different colours. At 7.07, these colours are noticeably different but not drastically so — like a medium versus deep purple."
             },
             {
-              "question": "When should you convert RGB to CMYK?",
-              "answer": "When preparing for print, because printers use CMYK inks."
+              "question": "Explain gamut mapping and gamut clipping with a concrete example. A monitor can display RGB(0, 255, 0) but a CMYK printer cannot reproduce this exact green. What happens during conversion, and what are two strategies to handle out-of-gamut colours?",
+              "answer": "Gamut mapping translates colours from one gamut to another. RGB(0,255,0) is a pure, highly saturated green that falls outside the CMYK printer gamut. Two strategies: 1) Perceptual rendering: compresses the entire source gamut to fit the destination, maintaining relative colour relationships but reducing overall saturation. All colours shift slightly. 2) Relative colorimetric: maps in-gamut colours accurately and clips out-of-gamut colours to the nearest reproducible boundary colour. The pure green becomes the closest printable green (duller). Strategy 1 is preferred for photos; strategy 2 for logos where specific colours must be exact."
             },
             {
-              "question": "What does a wide-gamut monitor allow?",
-              "answer": "It can display a broader range of colors than standard sRGB screens."
-            },
-            {
-              "question": "Why is HSV easier for selecting colors than RGB?",
-              "answer": "HSV separates hue, saturation, and brightness—closer to human intuition."
-            },
-            {
-              "question": "Why is LAB called device-independent?",
-              "answer": "It models human perception rather than device output, so values map consistently."
-            },
-            {
-              "question": "What is gamut clipping?",
-              "answer": "When colors outside a device’s gamut are forced to the closest reproducible color."
-            },
-            {
-              "question": "What is the purpose of ICC profiles?",
-              "answer": "To map colors between devices and ensure consistency."
-            },
-            {
-              "question": "Why is XYZ important in color science?",
-              "answer": "It is the foundation for many color spaces and standard observer models."
+              "question": "Why is the CIE XYZ colour space considered the 'master' colour space? Explain its relationship to the standard observer and how it enables conversion between any two other colour spaces.",
+              "answer": "CIE XYZ was derived from experiments measuring how average human observers match colours under controlled conditions (standard observer, 1931). Y represents luminance, X and Z represent chromaticity. It encompasses all visible colours and has no negative values. Any device-specific colour space (RGB, CMYK) can be defined by its XYZ-to-device transformation matrix. To convert between any two spaces (e.g., sRGB to Adobe RGB), you convert source→XYZ→destination. XYZ acts as a universal intermediate, making all conversions possible."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Color spaces define how colors are represented and converted. RGB is device‑dependent; LAB is device‑independent and based on human perception.<br><br><strong>LAB:</strong> L = lightness, A = green‑red axis, B = blue‑yellow axis. LAB is excellent for measuring perceptual differences and color correction.<br><br><strong>Gamut:</strong> Each device has a limited range of colors. Monitors often display more colors than printers. ICC profiles map between gamuts to maintain consistency.<br><br><strong>Conversion:</strong> Conversions use matrix transforms and tone curves. Understanding this helps avoid color shifts in workflows."
@@ -878,44 +778,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A finance app wants to build trust. Which color family is a better default and why?",
-              "answer": "Cool colors like blue/green suggest stability and trust. Warm colors can feel urgent or aggressive."
+              "question": "A photographer captures images in ProPhoto RGB (very wide gamut), edits on an sRGB monitor, and prints on a CMYK printer. At each stage, colours could shift. Design a complete colour management workflow that minimises quality loss at each conversion. Specify which profiles, rendering intents, and soft-proofing steps to use.",
+              "answer": "Workflow: 1) Capture in ProPhoto RGB to preserve maximum colour information. 2) Edit using ProPhoto RGB working space in software (e.g., Lightroom). 3) Soft-proof on the sRGB monitor with CMYK printer profile loaded — use perceptual rendering intent to see how print output will look. 4) Adjust edits based on soft-proof to compensate for gamut limitations. 5) Export for print: convert to CMYK using the printer's ICC profile with relative colorimetric intent (preserves in-gamut accuracy). 6) For web: export a separate sRGB version with perceptual intent. Key: never edit directly in CMYK; always soft-proof before printing."
             },
             {
-              "question": "Why would you use a colorblind-safe palette in dashboards?",
-              "answer": "It ensures all users can interpret the data correctly; color alone should not be the only cue."
+              "question": "A company's brand colour is Pantone 286 C (a specific blue). The web team uses RGB(0, 51, 160), the print team uses CMYK(100, 75, 0, 0), and the mobile app uses a hex value #0033A0. Discuss why brand colours still look inconsistent across these media despite using 'matched' values.",
+              "answer": "Inconsistency arises because: 1) Monitors have different gamuts and calibration — the same RGB renders differently on each screen. 2) CMYK output depends on printer, ink, and paper — the same CMYK formula produces different results on coated vs uncoated paper. 3) Mobile screens vary in brightness, colour temperature, and gamut. 4) Environment: ambient lighting affects perceived colour. Solutions: use ICC profiles per device, specify separate colour values for each medium, calibrate displays, and print colour swatches on the actual production paper. Pantone provides physical swatches precisely because digital values cannot guarantee exact matches."
             },
             {
-              "question": "A brand needs a premium feel. Which palette type is common?",
-              "answer": "Low‑saturation neutrals with one accent color, or deep blues with gold accents."
+              "question": "Explain complementary, analogous, and triadic colour harmonies with HSV hue values. For a base colour at H=200° (blue), calculate the hue values for each harmony type and explain when each is most effective in UI design.",
+              "answer": "Base: H=200° (medium blue). Complementary: H=200+180=380→20° (orange-red). Maximum contrast; use for CTA buttons against blue backgrounds. Analogous: H=170° and H=230° (teal and blue-violet). Low contrast, harmonious; use for calm, cohesive interfaces like meditation apps. Triadic: H=200°, H=200+120=320° (magenta), H=200+240=440→80° (yellow-green). Balanced variety; use for dashboards needing distinct categories without clashing. Rule of thumb: use 60-30-10 ratio — 60% dominant, 30% secondary, 10% accent."
             },
             {
-              "question": "Why do designers avoid pure black backgrounds for large text blocks?",
-              "answer": "High contrast can cause eye strain; dark gray often improves readability."
+              "question": "A data visualisation team needs to create a 5-colour palette for a bar chart that is accessible to all forms of colour blindness (protanopia, deuteranopia, tritanopia). Discuss the constraints this imposes and propose a specific palette with hex values.",
+              "answer": "Constraints: Protanopia/deuteranopia: confuse red-green. Tritanopia: confuse blue-yellow. Therefore avoid relying on red/green or blue/yellow distinctions alone. Use colours that vary in lightness AND hue. Proposed palette (based on research by Wong, 2011): #000000 (black), #E69F00 (orange), #56B4E9 (sky blue), #009E73 (bluish green), #CC79A7 (reddish purple). These are distinguishable across all colour blindness types because they vary sufficiently in luminance and use hues separated by ~60° minimum. Additionally, add distinct patterns or labels to each bar as a non-colour cue."
             },
             {
-              "question": "What is soft proofing used for?",
-              "answer": "To simulate print output on a calibrated display before printing."
-            },
-            {
-              "question": "Which palette creates strong contrast for alerts?",
-              "answer": "Complementary colors, such as blue/orange or purple/yellow."
-            },
-            {
-              "question": "Why is display calibration important?",
-              "answer": "It ensures color accuracy so edits match print and other devices."
-            },
-            {
-              "question": "How do you make charts accessible beyond color?",
-              "answer": "Use labels, patterns, and distinct shapes in addition to color."
-            },
-            {
-              "question": "A product uses red for success and green for errors. What’s the issue?",
-              "answer": "It conflicts with common color meaning and can confuse users; use conventional mapping."
-            },
-            {
-              "question": "Why are triadic palettes balanced?",
-              "answer": "They use three evenly spaced hues, providing contrast without dominance."
+              "question": "Display calibration uses a colorimeter to measure and correct output. Explain what white point, gamma curve, and colour temperature mean in this context. If a display has a white point of 7500K instead of the standard 6500K (D65), how will images appear and what correction is needed?",
+              "answer": "White point: the colour temperature of 'white' on the display. D65 (6500K) is the standard for most workflows. Gamma curve: the non-linear relationship between input signal and display brightness. Standard gamma is 2.2 for Windows/sRGB. Colour temperature: higher K = bluer white, lower K = warmer/yellowish white. At 7500K (too blue): whites and highlights appear cool/bluish, warm colours look less vibrant, and colour edits will be biased. Correction: the colorimeter measures the display's actual output, creates a correction profile (ICC/LUT), and the OS applies it to shift the white point to 6500K and correct the gamma curve."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Professional color management keeps colors consistent across devices and media.<br><br><strong>Workflow:</strong> Capture → edit in wide gamut → soft proof on calibrated display → export using device profile to avoid surprises in print.<br><br><strong>Harmony & Psychology:</strong> Complementary colors create strong contrast, analogous colors feel smooth, and triadic palettes are balanced. Warm colors feel energetic; cool colors feel calm and trustworthy.<br><br><strong>Accessibility:</strong> Use contrast ratios and colorblind‑safe palettes for charts. Pair color with labels or shapes to ensure readability."
@@ -1054,44 +934,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A web icon needs transparent background and crisp edges. Which format is best?",
-              "answer": "PNG with alpha channel. It preserves sharp edges and supports transparency."
+              "question": "A 1920×1080 image is stored in three formats: 24-bit RGB, 32-bit RGBA, and 8-bit indexed colour with a 256-entry palette. Calculate the uncompressed file size for each format and explain when each is most appropriate.",
+              "answer": "Pixels = 1920 × 1080 = 2,073,600. 24-bit RGB: 2,073,600 × 3 bytes = 6,220,800 bytes ≈ 5.93 MB. Best for photos without transparency. 32-bit RGBA: 2,073,600 × 4 bytes = 8,294,400 bytes ≈ 7.91 MB. Best when transparency is needed (UI overlays, sprites). 8-bit indexed: 2,073,600 × 1 byte + 256 × 3 bytes (palette) = 2,074,368 bytes ≈ 1.98 MB. Best for simple graphics with ≤256 colours (icons, diagrams). Indexed saves ~67% vs RGB but cannot represent photographic content."
             },
             {
-              "question": "A large photo file must be small for email. What trade‑off will likely be made?",
-              "answer": "Use JPEG with lossy compression—smaller file size at the cost of some detail."
+              "question": "Explain the difference between planar and interleaved colour storage with a 2×2 RGB image. Given pixels: TL=(255,0,0), TR=(0,255,0), BL=(0,0,255), BR=(255,255,0), write out the byte sequence for both storage methods. Discuss which is better for display hardware vs image processing.",
+              "answer": "Interleaved (RGBRGB...): [255,0,0, 0,255,0, 0,0,255, 255,255,0] = 12 bytes, pixels stored sequentially. Better for display hardware because each pixel's complete colour data is contiguous — the GPU reads one block per pixel. Planar (RRR...GGG...BBB...): R plane: [255,0,0,255], G plane: [0,255,0,255], B plane: [0,0,255,0] = 12 bytes. Better for image processing because operations on a single channel (e.g., red channel histogram) access contiguous memory, improving cache performance."
             },
             {
-              "question": "Why does an RGBA image take more space than RGB?",
-              "answer": "RGBA adds an alpha channel (4 bytes per pixel instead of 3)."
+              "question": "A GIF image uses indexed colour with a palette of 64 colours. How many bits per pixel does it need? If the same image were stored as 24-bit RGB at 800×600, calculate the storage savings of indexed colour. Discuss the limitation of indexed colour for photographs.",
+              "answer": "64 colours = 2⁶, so 6 bits per pixel. 24-bit RGB: 800 × 600 × 3 = 1,440,000 bytes. Indexed: 800 × 600 × 6/8 = 360,000 bytes + 64 × 3 bytes palette = 360,192 bytes. Savings: 1,440,000 - 360,192 = 1,079,808 bytes saved (75% reduction). Limitation for photographs: photos contain millions of unique colour values. Reducing to 64 causes severe colour banding, loss of smooth gradients, and visible posterization. Indexed colour works only for images with few distinct colours."
             },
             {
-              "question": "You need to process channels separately for analysis. Which storage layout helps?",
-              "answer": "Planar storage, because each channel is stored together."
+              "question": "PNG supports an alpha channel for transparency. Explain how alpha compositing works mathematically. Given a foreground pixel RGBA(200, 50, 50, 128) over a background RGB(255, 255, 255), calculate the final displayed colour.",
+              "answer": "Alpha compositing formula: Result = (Foreground × α + Background × (1 - α)), where α is normalized to [0,1]. α = 128/255 ≈ 0.502. R = 200 × 0.502 + 255 × 0.498 = 100.4 + 126.99 = 227.4 ≈ 227. G = 50 × 0.502 + 255 × 0.498 = 25.1 + 126.99 = 152.1 ≈ 152. B = 50 × 0.502 + 255 × 0.498 = 25.1 + 126.99 = 152.1 ≈ 152. Final colour: RGB(227, 152, 152) — a light pink, showing the red foreground blended 50% with the white background."
             },
             {
-              "question": "Why is indexed color used in simple icons?",
-              "answer": "It reduces file size by using a limited palette."
-            },
-            {
-              "question": "What does a pixel with (R=0, G=255, B=0) look like?",
-              "answer": "Bright green."
-            },
-            {
-              "question": "When is interleaved RGB better than planar?",
-              "answer": "For display and direct rendering because pixels are stored together."
-            },
-            {
-              "question": "Why can GIF show transparency but not true alpha?",
-              "answer": "GIF uses a single transparent color index, not per‑pixel alpha values."
-            },
-            {
-              "question": "How many bytes are needed for a 100×100 RGB image?",
-              "answer": "100 × 100 × 3 = 30,000 bytes."
-            },
-            {
-              "question": "Why is PNG preferred for logos?",
-              "answer": "Lossless compression keeps edges sharp and supports transparency."
+              "question": "Discuss the trade-offs between colour depth and file size for medical imaging versus web images. A medical X-ray uses 16-bit grayscale at 4000×3000; a web banner uses 8-bit RGB at 1200×400. Calculate both sizes and explain why each depth is appropriate.",
+              "answer": "Medical X-ray: 4000 × 3000 × 2 bytes (16-bit) = 24,000,000 bytes = 24 MB. 16-bit provides 65,536 intensity levels, allowing doctors to distinguish subtle tissue density differences that 8-bit (256 levels) would lose. Diagnostic accuracy depends on this precision. Web banner: 1200 × 400 × 3 bytes (24-bit RGB) = 1,440,000 bytes ≈ 1.44 MB (uncompressed). 8 bits per channel (16.7M colours) is more than sufficient for human perception on screens. Higher depth would waste bandwidth without visible improvement. With JPEG compression, this drops to ~50-200 KB."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Color images store three channels (R, G, B), each an 8‑bit grayscale layer by default.<br><br><strong>Storage:</strong> Interleaved storage saves pixels as RGBRGB...; planar saves all R, then all G, then all B. Interleaved is common for display, planar for processing pipelines.<br><br><strong>Depth:</strong> 24‑bit color uses 3 bytes per pixel; adding alpha makes it 32‑bit (4 bytes).<br><br><strong>Indexed Color:</strong> Stores palette indexes (0–255) to reduce size but limits colors. Direct color stores actual RGB values for full fidelity."
@@ -1134,44 +994,24 @@
           ],
           "scenarioQuestions": [
             {
-              "question": "A photo taken indoors looks too orange. What adjustment fixes this?",
-              "answer": "White balance. Reduce warm tones by decreasing red/yellow or boosting blue."
+              "question": "A colour has RGB values (188, 130, 95). Perform full saturation step by step: find the minimum channel, subtract it from all channels, then scale so the maximum reaches 255. Show all calculations and explain what 'full saturation' means physically.",
+              "answer": "Step 1: Min channel = min(188, 130, 95) = 95. Step 2: Subtract minimum: (188-95, 130-95, 95-95) = (93, 35, 0). This removes the grey/white component. Step 3: Scale so max reaches 255: factor = 255/93 ≈ 2.742. (93×2.742, 35×2.742, 0×2.742) = (255, 96, 0). Full saturation means removing any achromatic (grey) component. The original colour had brightness mixed with grey — removing it leaves a pure hue at maximum vividness. At least one channel must be 0 and at least one must be 255."
             },
             {
-              "question": "You want richer colors without changing brightness. What should you change?",
-              "answer": "Increase saturation. It intensifies colors while preserving overall brightness."
+              "question": "Gamma correction uses the formula: output = input^γ (with values normalized to [0,1]). For γ=2.2, calculate the output for input values 0.0, 0.25, 0.5, 0.75, and 1.0. Plot these mentally and explain why gamma correction is needed for displays.",
+              "answer": "0.0^2.2 = 0.0. 0.25^2.2 = 0.047. 0.5^2.2 = 0.218. 0.75^2.2 = 0.532. 1.0^2.2 = 1.0. The curve is non-linear — midtones (0.5) map to 0.218, much darker than expected. CRT monitors naturally have this gamma response (voltage-to-brightness is non-linear). Without correction, images appear too dark. Gamma encoding (applying γ=1/2.2 ≈ 0.4545 before storage) pre-compensates: the encoded values are brighter, and when the display applies its natural γ=2.2, the result matches the original scene. This also allocates more bits to dark tones where human vision is more sensitive."
             },
             {
-              "question": "A sky looks too dark after contrast adjustment. What should you tweak?",
-              "answer": "Lower contrast or adjust highlights to recover brightness."
+              "question": "A white balance algorithm needs to remove an orange colour cast from a photo taken under tungsten lighting. The average of a known-white object in the image reads RGB(240, 200, 150). Calculate the per-channel correction factors and apply them to a sample pixel RGB(180, 120, 80). Will this correction always work perfectly?",
+              "answer": "The known-white should be (255, 255, 255). Correction factors: R = 255/240 = 1.0625. G = 255/200 = 1.275. B = 255/150 = 1.70. Apply to sample pixel: R = 180 × 1.0625 = 191.25 ≈ 191. G = 120 × 1.275 = 153. B = 80 × 1.70 = 136. Result: RGB(191, 153, 136). Limitations: 1) This assumes uniform lighting — mixed lighting (e.g., window + lamp) cannot be corrected with a single set of factors. 2) Values can exceed 255 and need clamping, causing clipping. 3) The 'known white' must be truly neutral in the scene."
             },
             {
-              "question": "Why is gamma correction preferred over simple brightness for shadows?",
-              "answer": "Gamma lifts shadows without over‑brightening highlights."
+              "question": "Explain colour inversion mathematically. For an RGB image, what operation produces a negative? Given pixel RGB(200, 100, 50), calculate its negative. Then discuss a practical scenario where colour inversion is used in medical imaging.",
+              "answer": "Colour inversion: Negative = (255 - R, 255 - G, 255 - B). For RGB(200, 100, 50): Negative = (255-200, 255-100, 255-50) = (55, 155, 205). The warm orange becomes a cool blue — complementary colours are swapped. Medical imaging use: X-ray images are often inverted so that dense structures (bones) appear white on a dark background instead of dark on white. Radiologists find it easier to detect subtle fractures and lesions in inverted view because the human visual system is more sensitive to bright details on dark backgrounds."
             },
             {
-              "question": "A portrait has greenish skin tones. What’s the first fix?",
-              "answer": "Adjust white balance or reduce the green channel."
-            },
-            {
-              "question": "Why can channel swapping look unnatural?",
-              "answer": "It breaks natural color relationships (e.g., skies become red)."
-            },
-            {
-              "question": "What does a sepia filter do?",
-              "answer": "It increases red and decreases blue to create a warm brown tone."
-            },
-            {
-              "question": "How does selective color differ from global color changes?",
-              "answer": "Selective color targets only specific hues while leaving others unchanged."
-            },
-            {
-              "question": "Why can excessive saturation make images look fake?",
-              "answer": "It pushes colors beyond natural ranges, causing clipping and artifacts."
-            },
-            {
-              "question": "What’s the safest order for corrections?",
-              "answer": "White balance → exposure/brightness → contrast → saturation."
+              "question": "A photo has overall low contrast and a slight blue colour cast. Design a step-by-step correction workflow using channel-level operations. Specify the exact order of operations and explain why this order matters.",
+              "answer": "Recommended order: 1) White balance first: reduce blue channel or boost red/green to remove cast. This must be done first because colour cast affects all subsequent adjustments. 2) Brightness adjustment: add/subtract a constant to all channels equally to fix overall exposure. 3) Contrast enhancement: apply histogram stretching or levels adjustment to spread pixel values across the full 0-255 range. 4) Saturation boost (if needed): increase channel differences from the mean. Order matters because: adjusting contrast before removing the cast would amplify the blue cast. Adjusting saturation before contrast could clip values. Each step builds on a corrected foundation from the previous step."
             }
           ],
           "deepNotes": "<strong>Overview:</strong> Color manipulation modifies channels to correct lighting or create artistic effects.<br><br><strong>Brightness/Contrast:</strong> Brightness adds a constant; contrast stretches values around the midpoint. Too much contrast can crush shadows or blow highlights.<br><br><strong>White Balance:</strong> Removes color casts caused by different light sources (warm indoor, cool daylight).<br><br><strong>Saturation & Hue:</strong> Saturation controls intensity; hue shifts the color wheel. These are powerful for stylization.<br><br><strong>Gamma:</strong> Non‑linear correction that protects highlights while lifting shadows, closer to how humans perceive brightness."
@@ -1352,7 +1192,7 @@
       "title": "Graphic Manipulation Fundamentals",
       "description": "Learn essential techniques for editing and transforming images: selections, cropping, resizing, layers, and non-destructive workflows.",
       "pdfFile": "Graphic manipulation.pdf",
-      "totalModules": 2,
+      "totalModules": 3,
       "isNew": true,
       "modules": [
         {
@@ -1372,7 +1212,10 @@
             "Selections (lasso, marquee, magic wand)",
             "Cropping and rotation",
             "Layers and layer order",
-            "Non-destructive workflow basics"
+            "Non-destructive workflow basics",
+            "LCD subpixel arrangement (RGB vs RGBG)",
+            "Why modern displays use extra green subpixels",
+            "Interlaced vs progressive video scanning"
           ],
           "examples": [
             "Removing a background from a product photo",
@@ -1384,7 +1227,9 @@
             "Crop an image to 1200x800 while keeping the subject centered",
             "Use a selection tool to isolate a foreground object",
             "Duplicate a layer and apply edits without changing the original",
-            "Rotate an image by 2 degrees to fix alignment"
+            "Rotate an image by 2 degrees to fix alignment",
+            "Describe the RGBG subpixel arrangement and explain why extra green is used",
+            "Explain the purpose of interlacing when transmitting video data"
           ],
           "scenarioQuestions": [
             {
@@ -1394,9 +1239,21 @@
             {
               "question": "Your image looks stretched after resizing. What went wrong?",
               "answer": "The aspect ratio was not preserved. Lock the aspect ratio when resizing."
+            },
+            {
+              "question": "Normally a pixel on an LCD is made of three equally sized R, G, and B subpixels. Some modern displays use RGBG arrangement. Why?",
+              "answer": "Human eyes are most sensitive to green wavelengths. The extra green subpixel increases perceived brightness and sharpness, improving the visual experience without adding full extra pixels."
+            },
+            {
+              "question": "What are the key reasons behind interlacing video content during transmission?",
+              "answer": "Interlacing sends odd and even lines in alternating fields, halving the bandwidth needed per frame. It reduces flicker on CRT displays and was essential when bandwidth was limited. However, it can cause combing artifacts on modern progressive displays."
+            },
+            {
+              "question": "Why does the RGBG pattern improve perceived resolution?",
+              "answer": "Green carries most luminance information. Extra green subpixels increase brightness detail without adding full RGB pixels, making edges and text appear sharper."
             }
           ],
-          "deepNotes": "<strong>Overview:</strong> Graphic manipulation starts with understanding pixels, resolution, and clean selections. Non-destructive edits use layers so you can adjust or undo changes without losing the original.<br><br><strong>Selections:</strong> Accurate selections are the foundation of clean edits. Refine edges and use feathering to avoid harsh cutouts.<br><br><strong>Crop and Align:</strong> Cropping sets composition and aspect ratio. Small rotation fixes can dramatically improve alignment."
+          "deepNotes": "<strong>Overview:</strong> Graphic manipulation starts with understanding pixels, resolution, and clean selections. Non-destructive edits use layers so you can adjust or undo changes without losing the original.<br><br><strong>Selections:</strong> Accurate selections are the foundation of clean edits. Refine edges and use feathering to avoid harsh cutouts.<br><br><strong>Crop and Align:</strong> Cropping sets composition and aspect ratio. Small rotation fixes can dramatically improve alignment.<br><br><strong>LCD Subpixels:</strong> Each pixel on an LCD is composed of subpixels (commonly R, G, B). Some modern displays use RGBG (PenTile) arrangements, adding an extra green subpixel because human vision is most sensitive to green. This improves perceived sharpness and brightness without doubling pixel count.<br><br><strong>Interlacing:</strong> Interlaced video sends alternate lines in two fields per frame, halving bandwidth per pass. This was critical for broadcast TV over limited bandwidth. Progressive scanning sends all lines in order and is preferred for modern displays."
         },
         {
           "id": "m2",
@@ -1415,7 +1272,12 @@
             "Brightness and contrast",
             "Color balance and saturation",
             "Sharpening vs noise reduction",
-            "Export formats and compression"
+            "Export formats and compression",
+            "Homogeneous coordinates and transformation matrices",
+            "Translation matrix [1,0,tx; 0,1,ty; 0,0,1]",
+            "Scaling matrix [sx,0,0; 0,sy,0; 0,0,1]",
+            "Rotation matrix using cosθ and sinθ",
+            "Order of matrix multiplication for combined transforms"
           ],
           "examples": [
             "Resizing a photo for a website header",
@@ -1437,15 +1299,81 @@
             {
               "question": "A photo looks too dark overall. What adjustment should you start with?",
               "answer": "Start with brightness or exposure, then fine-tune contrast."
+            },
+            {
+              "question": "Rajeev applies three transformations in homogeneous matrix form: translation [1,0,30; 0,1,10; 0,0,1], scaling [7,0,0; 0,2,0; 0,0,1], and rotation with θ=(9π/180)=9°. What is the correct order of operations?",
+              "answer": "Matrix multiplication is read right-to-left. First rotation (9° counter-clockwise), then scaling (7× horizontal, 2× vertical), then translation (30 right, 10 down). Each step transforms the result of the previous one."
+            },
+            {
+              "question": "Why do we use homogeneous coordinates for 2D transformations?",
+              "answer": "Homogeneous coordinates (3×3 matrices) allow translation, rotation, and scaling to all be represented as matrix multiplication, enabling combined transforms in a single operation."
+            },
+            {
+              "question": "What happens if you change the order of transformations (e.g. translate first, then rotate)?",
+              "answer": "The result changes because matrix multiplication is not commutative. Rotating then translating gives a different result from translating then rotating."
             }
           ],
-          "deepNotes": "<strong>Overview:</strong> Transformations reshape images while enhancements improve clarity. Always preserve aspect ratio when scaling and apply sharpening carefully to avoid halos.<br><br><strong>Adjustments:</strong> Make global adjustments first (brightness/contrast), then color balance or saturation. Check results at 100% zoom to avoid artifacts.<br><br><strong>Export:</strong> Use JPEG for photos, PNG for transparency, and select compression based on target quality."
+          "deepNotes": "<strong>Overview:</strong> Transformations reshape images while enhancements improve clarity. Always preserve aspect ratio when scaling and apply sharpening carefully to avoid halos.<br><br><strong>Homogeneous Matrix Transforms:</strong> In 2D, homogeneous coordinates use 3×3 matrices to represent translation, scaling, and rotation in a unified framework. Translation adds offsets [tx, ty]; scaling multiplies by [sx, sy]; rotation uses cosθ/sinθ. When multiple transforms are combined, multiplication order matters — transforms are applied right-to-left. For example, rotation → scaling → translation means the rotation matrix is rightmost.<br><br><strong>Adjustments:</strong> Make global adjustments first (brightness/contrast), then color balance or saturation. Check results at 100% zoom to avoid artifacts.<br><br><strong>Export:</strong> Use JPEG for photos, PNG for transparency, and select compression based on target quality."
+        },
+        {
+          "id": "m3",
+          "title": "Display Technology and Video Concepts",
+          "level": "Advanced",
+          "objectives": [
+            "Understand LCD display construction and subpixel layouts",
+            "Compare interlaced vs progressive scanning",
+            "Apply combined matrix transformations to images",
+            "Explain the trade-offs behind display and video design choices"
+          ],
+          "concepts": [
+            "LCD pixel structure and subpixels",
+            "RGBG (PenTile) vs standard RGB arrangements",
+            "Human vision sensitivity to green light",
+            "Interlaced scanning (odd and even fields)",
+            "Progressive scanning",
+            "Bandwidth reduction through interlacing",
+            "Combing artifacts in interlaced video",
+            "Combined affine transforms in homogeneous coordinates"
+          ],
+          "examples": [
+            "OLED PenTile displays on smartphones use RGBG to save power and increase lifespan",
+            "Broadcast TV used interlaced 1080i to halve bandwidth; streaming uses progressive 1080p",
+            "Applying rotation → scaling → translation to reposition and resize a logo",
+            "Comparing sharpness of RGBG vs RGB subpixel text rendering"
+          ],
+          "practice": [
+            "Draw the difference between RGB and RGBG subpixel layouts",
+            "Explain why interlacing was used in early TV broadcasts",
+            "Describe combing artifacts and how deinterlacing fixes them",
+            "Given rotation θ=9°, scaling (7,2), and translation (30,10), write each 3×3 matrix and multiply them",
+            "Explain why the order of matrix multiplication matters",
+            "Compare bandwidth usage of 1080i vs 1080p"
+          ],
+          "scenarioQuestions": [
+            {
+              "question": "A smartphone uses an RGBG (PenTile) display instead of standard RGB. What are the benefits and trade-offs?",
+              "answer": "Benefits: higher perceived resolution thanks to extra green subpixels (human eye is most sensitive to green), lower power consumption (fewer total subpixels). Trade-offs: slightly lower colour accuracy at the subpixel level and potential visible pattern on close inspection."
+            },
+            {
+              "question": "Why was interlacing used instead of progressive scan for analogue TV?",
+              "answer": "Interlacing halves the data per frame pass (sending odd/even lines alternately), which was essential given limited analogue bandwidth. It also reduced visible flicker on CRT phosphor screens."
+            },
+            {
+              "question": "A video played on a modern monitor shows horizontal tearing on fast-moving objects. What is causing this?",
+              "answer": "Combing artefacts from interlaced content displayed on a progressive monitor. A deinterlacing filter can fix this."
+            },
+            {
+              "question": "You need to rotate an image 9°, scale it 7× horizontally and 2× vertically, then translate it 30 pixels right and 10 down. How do you set up the matrices?",
+              "answer": "Write three 3×3 homogeneous matrices (rotation, scaling, translation) and multiply: Translation × Scaling × Rotation × [x, y, 1]. The rightmost matrix is applied first, so rotation happens first, then scaling, then translation."
+            }
+          ],
+          "deepNotes": "<strong>Overview:</strong> Modern display and video technology involves careful design choices that balance quality, bandwidth, and human perception.<br><br><strong>Subpixel Layout:</strong> Standard LCD pixels have R, G, B subpixels. PenTile (RGBG) adds an extra green subpixel because human vision has peak sensitivity around green wavelengths. This increases perceived brightness and sharpness while using fewer total subpixels, saving cost and power.<br><br><strong>Interlacing:</strong> Splits each frame into two fields (odd lines, then even lines). Halves bandwidth per pass and reduced flicker on CRTs. Modern displays use progressive scanning (all lines in order) for sharper motion. Interlaced content on progressive screens needs deinterlacing to avoid combing artefacts.<br><br><strong>Combined Transforms:</strong> Using homogeneous coordinates, any sequence of rotation, scaling, and translation can be expressed as a single 3×3 matrix product. The order of multiplication is critical: transforms are applied right-to-left in the matrix chain."
         }
       ],
       "exam": {
         "title": "Graphic Manipulation Fundamentals Exam",
         "passingScore": 70,
-        "totalQuestions": 6,
+        "totalQuestions": 10,
         "intro": "Test your understanding of core graphic manipulation concepts and workflows.",
         "questions": [
           {
@@ -1495,6 +1423,38 @@
             "options": ["before resizing", "after resizing", "before any edits", "only on RAW files"],
             "correct": 1,
             "explanation": "Sharpening is usually applied after resizing to compensate for softening."
+          },
+          {
+            "id": "q7",
+            "question": "Why do some modern LCD displays use an RGBG subpixel arrangement?",
+            "type": "multiple",
+            "options": ["to display fewer colours", "because human eyes are most sensitive to green", "to increase file size", "to remove transparency"],
+            "correct": 1,
+            "explanation": "Human vision peaks in the green spectrum. Extra green subpixels increase perceived sharpness and brightness."
+          },
+          {
+            "id": "q8",
+            "question": "What is the main advantage of interlaced video?",
+            "type": "multiple",
+            "options": ["higher resolution", "better colour", "reduced bandwidth per frame", "more brightness"],
+            "correct": 2,
+            "explanation": "Interlacing sends half the lines per pass, halving bandwidth requirements per frame."
+          },
+          {
+            "id": "q9",
+            "question": "In homogeneous coordinates, which matrix represents translation?",
+            "type": "multiple",
+            "options": ["[sx,0,0; 0,sy,0; 0,0,1]", "[cosθ,-sinθ,0; sinθ,cosθ,0; 0,0,1]", "[1,0,tx; 0,1,ty; 0,0,1]", "[1,1,0; 1,1,0; 0,0,1]"],
+            "correct": 2,
+            "explanation": "Translation in homogeneous coordinates places tx and ty in the third column: [1,0,tx; 0,1,ty; 0,0,1]."
+          },
+          {
+            "id": "q10",
+            "question": "When combining multiple transforms as matrices, which is applied first?",
+            "type": "multiple",
+            "options": ["the leftmost matrix", "the rightmost matrix", "they are applied simultaneously", "the largest matrix"],
+            "correct": 1,
+            "explanation": "In matrix multiplication, the rightmost transform is applied first to the input coordinates."
           }
         ]
       }
@@ -1505,7 +1465,7 @@
       "title": "Digital Image Processing",
       "description": "Explore core concepts of digital image processing, from representation and enhancement to filtering and practical applications.",
       "pdfFile": "Digital image processing.pdf",
-      "totalModules": 2,
+      "totalModules": 3,
       "isNew": true,
       "modules": [
         {
@@ -1567,19 +1527,30 @@
             "Convolution and kernels",
             "Smoothing filters (mean, Gaussian)",
             "Sharpening filters (Laplacian, unsharp mask)",
-            "Noise types (salt-and-pepper, Gaussian)"
+            "Noise types (salt-and-pepper, Gaussian)",
+            "Spatial filtering and correlation operations",
+            "Gaussian kernel weights (e.g. 1/16, 2/16, 4/16)",
+            "Edge and boundary handling in filtering",
+            "Zero-padding for border pixels"
           ],
           "examples": [
             "Using histogram stretching to improve low-contrast images",
             "Applying a Gaussian blur to reduce noise",
             "Sharpening a soft image after resizing",
-            "Detecting edges with a simple kernel"
+            "Detecting edges with a simple kernel",
+            "Applying a weighted spatial filter via correlation to a 3×3 pixel neighbourhood",
+            "Computing new brightness values using Gaussian kernel weights",
+            "Handling image edges by padding zeros around border pixels"
           ],
           "practice": [
             "Sketch a 3x3 blur kernel",
             "Describe when to smooth vs sharpen",
             "Explain why noise increases in low light",
-            "Outline a basic enhancement workflow"
+            "Outline a basic enhancement workflow",
+            "Given 9 pixel brightness values and a 3×3 Gaussian kernel, compute the new centre pixel value",
+            "Explain what happens when a spatial filter is applied at the edge of an image",
+            "Apply zero-padding to a 3×3 block and recalculate filtered values",
+            "Describe the effect of applying a Gaussian filter to an entire image"
           ],
           "scenarioQuestions": [
             {
@@ -1589,16 +1560,97 @@
             {
               "question": "Edges look too harsh after sharpening. What went wrong?",
               "answer": "The sharpening strength is too high; reduce it or use a smaller kernel."
+            },
+            {
+              "question": "You have 9 pixel brightness values [1,10,5; 2,12,6; 2,4,10] and a Gaussian kernel with weights [1/16,2/16,1/16; 2/16,4/16,2/16; 1/16,2/16,1/16]. What is the new value at the centre (currently 12)?",
+              "answer": "Multiply each pixel by its kernel weight and sum: (1×1+10×2+5×1+2×2+12×4+6×2+2×1+4×2+10×1)/16 = (1+20+5+4+48+12+2+8+10)/16 = 110/16 ≈ 6.875. The new value is approximately 7."
+            },
+            {
+              "question": "What is the issue when applying a spatial filter on the edges of an image?",
+              "answer": "Edge pixels lack neighbours outside the image boundary. Solutions include zero-padding (assume missing pixels are 0), mirror-padding (reflect border pixels), or ignoring edge pixels."
+            },
+            {
+              "question": "If we apply a Gaussian smoothing filter to the entire image, what is the overall effect?",
+              "answer": "The image becomes smoother/blurred. Noise is reduced but fine details and sharp edges are softened."
+            },
+            {
+              "question": "Why does a Gaussian kernel assign the highest weight to the centre pixel?",
+              "answer": "The centre pixel contributes most to its own output value, preserving local brightness while blending neighbours for smoothing."
             }
           ],
-          "deepNotes": "<strong>Overview:</strong> Enhancement improves visibility of important features. Filtering uses convolution kernels to smooth, sharpen, or detect edges.<br><br><strong>Workflow:</strong> Start with noise reduction, then adjust brightness/contrast, and apply mild sharpening if needed."
+          "deepNotes": "<strong>Overview:</strong> Enhancement improves visibility of important features. Filtering uses convolution kernels to smooth, sharpen, or detect edges.<br><br><strong>Spatial Filtering:</strong> A spatial filter operates on a neighbourhood of pixels using a kernel (e.g. 3×3 Gaussian). The correlation operation multiplies each pixel by its corresponding kernel weight and sums the results. A Gaussian kernel assigns higher weights to the centre and lower weights to outer pixels, producing a weighted average that smooths noise while partially preserving structure.<br><br><strong>Edge Handling:</strong> At image boundaries, the kernel extends beyond available pixels. Common solutions: zero-padding (treat missing pixels as 0), mirror-padding (reflect edge values), or cropping the output. Zero-padding can darken edges because missing values contribute 0.<br><br><strong>Workflow:</strong> Start with noise reduction, then adjust brightness/contrast, and apply mild sharpening if needed."
+        },
+        {
+          "id": "m3",
+          "title": "Encoding and Compression",
+          "level": "Advanced",
+          "objectives": [
+            "Understand lossless vs lossy encoding methods",
+            "Apply Huffman coding to encode data",
+            "Apply LZW compression to a string",
+            "Calculate compression ratios",
+            "Compare advantages and disadvantages of encoding methods",
+            "Understand run-length encoding (RLE)"
+          ],
+          "concepts": [
+            "Lossless encoding principles",
+            "Huffman coding: frequency analysis, tree building, binary codes",
+            "LZW compression: dictionary-based encoding",
+            "Compression ratio calculation (original size vs compressed size)",
+            "Run-length encoding (RLE)",
+            "Entropy and information theory basics",
+            "Variable-length vs fixed-length codes",
+            "8-bit ASCII baseline for comparison"
+          ],
+          "examples": [
+            "Encoding the string 'ina mina nami mina' using Huffman method — build frequency table, construct tree, assign codes",
+            "Compressing 'ina mina nami mina' using LZW — build dictionary entries as new patterns are found",
+            "Calculating compression ratio: if Huffman produces 42 bits vs 144 bits (8-bit ASCII for 18 chars), ratio = 144/42 ≈ 3.43:1",
+            "Run-length encoding of 'AAABBBCCCC' → '3A3B4C'",
+            "Comparing compressed file sizes of PNG (lossless) vs JPEG (lossy) for the same image"
+          ],
+          "practice": [
+            "Build a Huffman tree for the string 'ina mina nami mina' and write the coding table",
+            "Encode the string using Huffman codes and calculate the total bits",
+            "Calculate the compression ratio compared with 8-bit ASCII",
+            "Apply LZW encoding step-by-step to 'ina mina nami mina'",
+            "Discuss advantages and disadvantages of Huffman coding",
+            "Explain when RLE is efficient and when it fails"
+          ],
+          "scenarioQuestions": [
+            {
+              "question": "You are given a string 'ina mina nami mina'. How would you start Huffman encoding?",
+              "answer": "First count character frequencies (e.g. 'i'=4, 'n'=4, 'a'=4, ' '=3, 'm'=2, space=3). Then build a binary tree by combining the two lowest-frequency nodes repeatedly. Assign 0/1 codes based on left/right branches. Characters with higher frequency get shorter codes."
+            },
+            {
+              "question": "How does LZW differ from Huffman coding?",
+              "answer": "Huffman uses character frequency to assign variable-length codes. LZW builds a dictionary of patterns found in the data and replaces repeated patterns with dictionary indices. LZW does not need to send the dictionary separately."
+            },
+            {
+              "question": "What are the advantages of Huffman coding?",
+              "answer": "Produces optimal prefix codes for known character frequencies. Lossless — original data is perfectly recoverable. Widely used and efficient for text and data with skewed frequency distributions."
+            },
+            {
+              "question": "What are the disadvantages of Huffman coding?",
+              "answer": "Requires two passes (one for frequency count, one for encoding). The coding table must be stored with the encoded data, adding overhead. Less effective when all characters have near-equal frequency."
+            },
+            {
+              "question": "How do you calculate the compression ratio?",
+              "answer": "Compression ratio = original size / compressed size. For example, if a string of 18 characters uses 144 bits in 8-bit ASCII and 42 bits after Huffman encoding, the ratio is 144/42 ≈ 3.43:1."
+            },
+            {
+              "question": "When would RLE be a poor choice for compression?",
+              "answer": "When data has few consecutive repeats (e.g. natural language text or photographic images). RLE can actually increase the size if runs are short."
+            }
+          ],
+          "deepNotes": "<strong>Overview:</strong> Encoding and compression reduce data size for storage and transmission. Lossless methods preserve all original data; lossy methods sacrifice some detail for smaller files.<br><br><strong>Huffman Coding:</strong> A variable-length prefix code based on character frequencies. Frequent characters get short codes; rare characters get longer codes. Build a binary tree from frequency-sorted leaves. The result is optimal for known frequency distributions. Both encoder and decoder need the same code table.<br><br><strong>LZW Compression:</strong> Dictionary-based method that builds a table of patterns as it scans the input. New patterns are added to the dictionary and referenced by index in subsequent occurrences. No need to transmit the dictionary separately — the decoder rebuilds it from the encoded stream.<br><br><strong>Compression Ratio:</strong> Measures how much smaller the encoded output is compared to the original. Ratio = original bits / compressed bits. Higher ratio means better compression.<br><br><strong>RLE:</strong> Simple method that replaces consecutive repeated values with a count and value. Very effective for images with large uniform areas (e.g. simple graphics) but poor for complex textures."
         }
       ],
       "exam": {
         "title": "Digital Image Processing Exam",
         "passingScore": 70,
-        "totalQuestions": 6,
-        "intro": "Check your understanding of image representation and enhancement basics.",
+        "totalQuestions": 10,
+        "intro": "Check your understanding of image representation, enhancement, spatial filtering, and encoding/compression.",
         "questions": [
           {
             "id": "q1",
@@ -1647,6 +1699,38 @@
             "options": ["change aspect ratio", "increase contrast", "reduce noise", "rotate image"],
             "correct": 1,
             "explanation": "Histogram stretching increases contrast by expanding intensity range."
+          },
+          {
+            "id": "q7",
+            "question": "What does Huffman coding use to assign binary codes?",
+            "type": "multiple",
+            "options": ["pixel positions", "character frequency", "color depth", "file size"],
+            "correct": 1,
+            "explanation": "Huffman coding assigns shorter binary codes to more frequent characters and longer codes to less frequent ones."
+          },
+          {
+            "id": "q8",
+            "question": "How does LZW compression work?",
+            "type": "multiple",
+            "options": ["removes duplicate pixels", "builds a dictionary of patterns", "reduces bit depth", "averages neighbouring values"],
+            "correct": 1,
+            "explanation": "LZW builds a dictionary of encountered patterns and replaces repeated patterns with dictionary indices."
+          },
+          {
+            "id": "q9",
+            "question": "What is the main problem when applying a spatial filter at image edges?",
+            "type": "multiple",
+            "options": ["colours change", "missing neighbour pixels", "filter size increases", "resolution doubles"],
+            "correct": 1,
+            "explanation": "Edge pixels lack neighbours outside the boundary. Zero-padding or mirror-padding can address this."
+          },
+          {
+            "id": "q10",
+            "question": "What is the compression ratio if 144 bits are reduced to 42 bits?",
+            "type": "multiple",
+            "options": ["1:3.43", "3.43:1", "42:144", "2:1"],
+            "correct": 1,
+            "explanation": "Compression ratio = original/compressed = 144/42 ≈ 3.43:1."
           }
         ]
       }
