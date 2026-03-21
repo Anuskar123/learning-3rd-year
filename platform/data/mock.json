@@ -10,8 +10,8 @@
         "title": "Question 1: Lossless Encoding",
         "marks": 25,
         "slides": [
-          { "src": "./images/huffman_coding.png", "caption": "Huffman Coding Process (Reference Diagram)" },
-          { "src": "./images/lzw_compression.png", "caption": "LZW Compression Steps (Reference Diagram)" }
+          { "src": "./images/q1_huffman_tree.png", "caption": "PDF Slide: Huffman Coding Tree Example" },
+          { "src": "./images/q1_lzw_table.png", "caption": "PDF Slide: LZW Compression Step-by-Step Table" }
         ],
         "parts": [
           {
@@ -19,77 +19,89 @@
             "marks": 5,
             "question": "1. Use Huffman method to encode the string 'ina mina nami mina' in Binary. Show the frequency analysis and tree construction.",
             "steps": [
-              "<strong>Step 1 — Count frequencies:</strong> i=4, n=4, a=4, m=3, space=3 (total 18 characters)",
-              "<strong>Step 2 — Sort ascending:</strong> m(3), space(3), i(4), n(4), a(4)",
-              "<strong>Step 3 — Build tree (bottom-up):</strong>",
-              "  • Combine m(3) + space(3) = node(6)",
-              "  • Combine i(4) + n(4) = node(8)",
-              "  • Combine a(4) + node(6) = node(10)",
-              "  • Combine node(8) + node(10) = root(18)",
-              "<strong>Step 4 — Assign codes (Left=0, Right=1):</strong>",
+              "<strong>Concept:</strong> Imagine you are sending a text message. Instead of using 8 bits for every single letter, Huffman coding is a smart trick that gives the shortest binary codes (like '00' or '10') to the letters you use the most, and longer codes to the letters you use the least. It's like giving your best friends a speed-dial number!",
+              "<strong>Step 1 — Count the letters (Frequency):</strong> First, we count how many times each character appears in 'ina mina nami mina' (don't forget the spaces!).",
+              "  • i appears 4 times",
+              "  • n appears 4 times",
+              "  • a appears 4 times",
+              "  • m appears 3 times",
+              "  • space appears 3 times",
+              "<strong>Step 2 — Sort them from smallest to largest:</strong> m(3), space(3), i(4), n(4), a(4)",
+              "<strong>Step 3 — Build the Family Tree (bottom-up):</strong> We always take the two smallest numbers and pair them up to create a 'parent' node.",
+              "  • Pair 1: Combine 'm' (3) and 'space' (3) to make a parent node worth 6.",
+              "  • Pair 2: Combine 'i' (4) and 'n' (4) to make a parent node worth 8.",
+              "  • Pair 3: Combine 'a' (4) and our first parent (6) to make a new node worth 10.",
+              "  • Pair 4: Combine the (8) and the (10) to make the final 'Root' of the tree (18).",
+              "<strong>Step 4 — Read the codes:</strong> Starting from the top of the tree, every time you go left, write a '0'. Every time you go right, write a '1'. Following the branches down gives us our final codes:",
               "  • i = 00",
               "  • n = 01",
               "  • a = 10",
               "  • m = 110",
               "  • space = 111"
             ],
-            "answer": "Frequencies: i(4), n(4), a(4), m(3), space(3). Example coding: i=00, n=01, a=10, m=110, space=111.",
-            "tip": "🎯 The most common mistake is miscounting characters. Double-check your counts before building the tree. Ensure shorter codes go to more frequent characters."
+            "answer": "First, we count the characters: i(4), n(4), a(4), m(3), space(3). Then we build a tree by always combining the two smallest numbers together. More frequent letters (like 'a') get short 2-bit codes (10), while less frequent letters (like 'm') get longer 3-bit codes (110).",
+            "tip": "🎯 Think of Huffman like packing a suitcase: you put the items you use the most right at the top so they are easiest to reach (shortest code)!"
           },
           {
             "part": "b",
             "marks": 5,
             "question": "Write the binary result using your Huffman codes, and calculate the compression ratio compared to 8-bit ASCII.",
             "steps": [
-              "<strong>Step 1 — Original size (ASCII):</strong> 18 characters × 8 bits = 144 bits",
-              "<strong>Step 2 — Encode string 'ina mina nami mina':</strong>",
-              "  i(00) n(01) a(10) _(111) m(110) i(00) n(01) a(10) _(111) n(01) a(10) m(110) i(00) _(111) m(110) i(00) n(01) a(10)",
-              "<strong>Step 3 — Full Binary Result:</strong> 000110111110000110111011011000111110000110",
-              "<strong>Step 4 — Calculate total bits:</strong> (12 chars × 2 bits) + (6 chars × 3 bits) = 24 + 18 = 42 bits",
-              "<strong>Step 5 — Compression ratio:</strong> Original / Compressed = 144 / 42 ≈ 3.43:1"
+              "<strong>Concept:</strong> Now we want to see how much space we actually saved by using our smart Huffman speed-dial codes instead of standard computer code (ASCII).",
+              "<strong>Step 1 — Calculate original computer size:</strong> Normally, a computer uses 8 bits (1s and 0s) to store a single letter. Since we have 18 characters in 'ina mina nami mina', the normal size is: 18 × 8 = 144 bits.",
+              "<strong>Step 2 — Write out our new smart message:</strong> We just replace every letter in the string with our new codes (i=00, n=01, a=10, _=111, m=110).",
+              "  00 01 10 111 110 00 01 10 111 01 10 110 00 111 110 00 01 10",
+              "<strong>Step 3 — Calculate our new size:</strong> Let's count all those 0s and 1s we just wrote out.",
+              "  • 12 of our letters got 2-bit codes: 12 × 2 = 24 bits",
+              "  • 6 of our letters got 3-bit codes: 6 × 3 = 18 bits",
+              "  • Total bits = 24 + 18 = 42 bits.",
+              "<strong>Step 4 — Calculate the ratio:</strong> How much better is it? We divide the old big size by the new tiny size.",
+              "  • Ratio = 144 divided by 42 = 3.43",
+              "<strong>Conclusion:</strong> We shrunk the file so much that the old file was 3.43 times bigger than our new compressed file!"
             ],
-            "answer": "Encoded string is 42 bits long. Compression ratio is 144/42 = 3.43:1 (a 70.8% reduction in size).",
-            "tip": "🎯 Show your working clearly. State the formula: compression ratio = original_size / compressed_size."
+            "answer": "The original file would be 144 bits. Our compressed file is only 42 bits long. If we divide the original by the compressed size (144 / 42), we get a compression ratio of 3.43:1. We saved about 70.8% of the space!",
+            "tip": "🎯 Whenever an exam asks for 'Compression Ratio', just remember: Big Number divided by Small Number (Original Size / New Size)."
           },
           {
             "part": "c",
             "marks": 10,
             "question": "2. Use LZW coding method to compress the same string 'ina mina nami mina'.",
             "steps": [
-              "<strong>LZW Algorithm steps based on lecture slides format:</strong>",
-              "String table initialized with single characters (ASCII).",
+              "<strong>Concept:</strong> While Huffman compresses by looking at single letters, LZW compresses by looking for <strong>patterns</strong> and creating shorthand abbreviations as it reads the text. Imagine typing 'Be Right Back'—you quickly learn to just type 'BRB'. LZW builds a dictionary of these 'BRB' abbreviations on the fly!",
+              "<strong>How it works:</strong> We read the message letter by letter. We hold onto the current letter (P), and look at the next letter (C). If the combination of P+C is new, we add it to our dictionary and output the code for P. If we've seen P+C before, we merge them together and keep looking at the next letter.",
+              "<strong>Step-by-Step Simulation:</strong>",
               "<table style='width:100%; text-align:left; border-collapse:collapse; margin-top:10px; font-size: 0.9rem;'>",
-              "<tr><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>string</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>codeword</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>representing</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>output code</th></tr>",
+              "<tr><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>Found Pattern (string)</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>New Dictionary Dict ID (codeword)</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>What we Output (representing)</th><th style='border-bottom:2px solid #cbd5e1; padding:4px;'>Computer Output Code</th></tr>",
               "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>in</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>256</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>i</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>105</td></tr>",
               "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>na</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>257</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>n</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>110</td></tr>",
               "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>258</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>97</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>32</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_ (space)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>32</td></tr>",
               "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>260</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>109</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>in</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>256</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_n</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>262</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>258</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>nam</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>263</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>na</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>257</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>264</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>260</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>265</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td></tr>",
-              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>in (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>256</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_n</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>262</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>a_ (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>258</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>nam</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>263</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>na (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>257</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi_</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>264</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>mi (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>260</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_mi</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>265</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>_m (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>259</td></tr>",
+              "<tr><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'></td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>ina (we know this!)</td><td style='padding:4px; border-bottom:1px solid #e2e8f0;'>261</td></tr>",
               "</table>",
-              "<strong>Note:</strong> '_' represents the space character (ASCII 32). The final output comprises 11 codes."
+              "<strong>Why this is awesome:</strong> Notice how towards the end, instead of outputting separate letters, we are outputting dictionary codes like '256' which represents the whole word 'in'. We just sent two letters for the price of one!"
             ],
-            "answer": "Final Output Codes: 105, 110, 97, 32, 109, 256, 258, 257, 260, 259, 261.",
-            "tip": "🎯 Draw out the table exactly like you saw in the lecture slides! P+C = string, P = representing, and output code is the value for P."
+            "answer": "LZW works by building a dictionary of patterns as it reads the text. When it sees a repeated pattern like 'in', it outputs a single dictionary code (256) instead of the individual letters. The final computer output is: 105, 110, 97, 32, 109, 256, 258, 257, 260, 259, 261.",
+            "tip": "🎯 Draw out the table exactly like you saw in the lecture slides! Remember that LZW learns 'abbreviations' automatically as it reads left-to-right."
           },
           {
             "part": "d",
             "marks": 5,
             "question": "3. Discuss the advantages and disadvantages of using Huffman coding method to compress this string.",
             "steps": [
-              "<strong>Advantage 1:</strong> Huffman provides the theoretically optimal prefix code for this specific string based on true character probabilities.",
-              "<strong>Advantage 2:</strong> Decoding is very fast and unambiguous due to the prefix-free binary tree structure.",
-              "<strong>Disadvantage 1:</strong> Requires TWO passes over the data (one to count frequencies 'ina mina...', one to encode).",
-              "<strong>Disadvantage 2:</strong> The overhead of storing/transmitting the Huffman dictionary (the tree itself) might be larger than the compressed data for a short string like this (18 chars).",
-              "<strong>Contrast with LZW:</strong> LZW automatically builds the dictionary on the fly in a single pass without needing to calculate frequencies first."
+              "<strong>Concept:</strong> Think of Huffman coding and LZW as two different strategies for organizing a messy room. They both have pros and cons.",
+              "<strong>Huffman Advantage (It's Perfect):</strong> If you know exactly what letters are in your message beforehand, Huffman guarantees you the absolute best, most space-saving codes possible. It's mathematically perfect.",
+              "<strong>Huffman Disadvantage (It's Slow/Two-Pass):</strong> To assign those perfect codes, Huffman has to read the entire book first just to count the letters (Pass 1). Then it has to read the entire book AGAIN to actually replace the letters with codes (Pass 2). It's tedious.",
+              "<strong>Huffman Disadvantage (The Backpack Problem):</strong> To send a Huffman zip file to a friend, you ALSO have to send them the 'decoder ring' (the tree) so they can read it. If your message is tiny (like 'ina mina nami mina'), the decoder ring takes up more space than the message itself! Total waste.",
+              "<strong>LZW Advantage (One-Pass & No Decoder Ring):</strong> LZW is like a smart reader. It reads the book only ONCE, building abbreviations on the fly. And amazingly, your friend's computer can perfectly guess your abbreviations while unzipping it, so you don't even need to send a decoder ring!"
             ],
-            "answer": "Advantages: Optimal prefix codes, simple decoding tree. Disadvantages: Requires two passes over data (freq count then encode), overhead of transmitting the tree is inefficient for short strings.",
-            "tip": "🎯 Keep your answer focused on the specific context: short string compression. The overhead of transmitting the tree is a major disadvantage for tiny files."
+            "answer": "Advantages: Huffman creates theoretically perfect, optimal codes for your specific text. Disadvantages: It requires reading the file twice (once to count, once to encode), and for very short messages, sending the 'how-to-decode' tree takes up more space than the actual compressed message.",
+            "tip": "🎯 Keep your answer focused on the fact that this is a VERY SHORT string. The overhead of transmitting the 'decoder tree' makes Huffman terrible for tiny messages."
           }
         ]
       },
@@ -111,64 +123,76 @@
             "marks": 8,
             "question": "Given a 5×5 image section and a 3×3 Gaussian kernel with weights [1,2,1; 2,4,2; 1,2,1] (divided by 16), calculate the new brightness value for the centre pixel. The 3×3 neighbourhood values are: [1,10,5; 2,12,6; 2,4,10].",
             "steps": [
-              "<strong>Step 1 — Setup:</strong> Write pixel values and kernel weights side by side",
-              "<strong>Step 2 — Multiply (top row):</strong> 1×1=1, 10×2=20, 5×1=5",
-              "<strong>Step 3 — Multiply (mid row):</strong> 2×2=4, 12×4=48, 6×2=12",
-              "<strong>Step 4 — Multiply (bot row):</strong> 2×1=2, 4×2=8, 10×1=10",
-              "<strong>Step 5 — Sum all products:</strong> 1+20+5+4+48+12+2+8+10 = <strong>110</strong>",
-              "<strong>Step 6 — Divide by normalizer:</strong> 110 ÷ 16 = 6.875 ≈ <strong>7</strong>",
-              "<strong>Step 7 — Interpret:</strong> Original centre=12, new value=7. The filter smoothed/blurred the pixel ✓"
+              "<strong>Concept:</strong> Imagine placing a magic 3x3 tic-tac-toe grid (the 'filter') over a piece of your image. We multiply the image brightness by the magic grid numbers, add it all up, and that becomes the new brightness piece for the center square.",
+              "<strong>Step 1 — Line them up:</strong> Put our magic grid numbers on top of the image pixel numbers.",
+              "<strong>Step 2 — Top Row Math:</strong>",
+              "  • 1 (image sum) × 1 (magic grid) = 1",
+              "  • 10 (image sum) × 2 (magic grid) = 20",
+              "  • 5 (image sum) × 1 (magic grid) = 5",
+              "<strong>Step 3 — Middle Row Math:</strong>",
+              "  • 2 × 2 = 4",
+              "  • 12 × 4 = 48 (Notice this is the center pixel, getting the biggest multiplier!)",
+              "  • 6 × 2 = 12",
+              "<strong>Step 4 — Bottom Row Math:</strong>",
+              "  • 2 × 1 = 2",
+              "  • 4 × 2 = 8",
+              "  • 10 × 1 = 10",
+              "<strong>Step 5 — Add it all together:</strong> 1 + 20 + 5 + 4 + 48 + 12 + 2 + 8 + 10 = <strong>110</strong>",
+              "<strong>Step 6 — Scale it down:</strong> Our magic grid numbers actually add up to 16. So we divide by 16 to keep the brightness normal. 110 ÷ 16 = 6.875",
+              "<strong>Step 7 — The Result:</strong> Since screens can't handle decimals smoothly for basic brightness, we round it to <strong>7</strong>."
             ],
-            "answer": "(1×1 + 10×2 + 5×1 + 2×2 + 12×4 + 6×2 + 2×1 + 4×2 + 10×1) / 16 = 110/16 = 6.875 ≈ 7. The Gaussian filter reduces the centre pixel from 12 to 7, demonstrating its smoothing/blurring effect.",
-            "tip": "🎯 Lay out your calculation as a grid multiplication. Show every individual product — this is where marks come from."
+            "answer": "We multiply each pixel by its matching filter weight: (1×1 + 10×2 + 5×1 + 2×2 + 12×4 + 6×2 + 2×1 + 4×2 + 10×1) = 110. Then divide by the sum of the weights (16). 110/16 = 6.875 ≈ 7. The center pixel changed from a bright 12 to a darker 7.",
+            "tip": "🎯 On the exam, literally draw two 3x3 grids next to each other and draw arrows showing what you are multiplying. Show every single multiplication step so the grader can give you partial credit if your math is slightly off!"
           },
           {
             "part": "b",
             "marks": 5,
             "question": "Describe the general effect of this Gaussian filter on the image. How does it differ from a mean (box) filter?",
             "steps": [
-              "<strong>Gaussian effect:</strong> Smooths/blurs the image by weighted averaging with neighbours",
-              "<strong>Key difference:</strong> Gaussian gives MORE weight to the centre pixel (4/16) and nearby pixels",
-              "<strong>Result:</strong> Preserves local detail better than a mean filter",
-              "<strong>Mean filter:</strong> All 9 weights are equal (1/9 each) — flat uniform averaging",
-              "<strong>Mean result:</strong> Produces more aggressive blurring — treats centre same as far corners",
-              "<strong>Summary:</strong> Gaussian = natural bell-curve blur. Mean = uniform flat blur"
+              "<strong>The Image Effect:</strong> Both filters 'blur' or 'smooth' the image. It's like smudging wet paint.",
+              "<strong>What is a Mean Filter?</strong> Imagine taking a group of 9 people and paying them entirely equal amounts (1/9th each). A Mean filter treats the center pixel EXACTLY the same as a pixel far in the corner. This causes a very 'flat', aggressive, blocky blur that destroys small, sharp details.",
+              "<strong>What is a Gaussian Filter?</strong> Our magic grid from Part A had a '4' in the center, '2's on the sides, and '1's in the corners. It cares a LOT about the center pixel, and cares progressively less about the pixels further away (like a gentle bell-curve).",
+              "<strong>The Conclusion:</strong> A Gaussian filter creates a much more 'natural', gentle blur that keeps the important edges visible, while a Mean filter just aggressively smudges everything flat."
             ],
-            "answer": "The Gaussian filter smooths/blurs but preserves more local detail than a mean filter because it gives higher weight to the centre pixel (bell-curve distribution). A mean filter uses equal weights (1/9), producing uniform blurring that destroys fine detail more aggressively.",
-            "tip": "🎯 Compare the two filters explicitly. Mention 'bell-curve distribution' for extra marks."
+            "answer": "A Gaussian filter creates a smooth, natural-looking blur. Unlike a Mean (box) filter which gives equal weight to every nearby pixel (causing harsh, aggressive blurring), a Gaussian filter gives the highest weight to the center pixel and less weight to the edges. This preserves sharp edges and fine details much better.",
+            "tip": "🎯 Use the keywords 'Bell-Curve Distribution' when talking about Gaussian filters. Teachers love that phrase!"
           },
           {
             "part": "c",
             "marks": 7,
             "question": "Explain how edge pixels are handled when applying a 3×3 filter. Describe at least two strategies and their effects.",
             "steps": [
-              "<strong>Problem:</strong> Edge/corner pixels don't have a full 3×3 neighbourhood — pixels outside the image are missing",
-              "<strong>Strategy 1 — Ignore borders:</strong> Don't filter edge pixels. Output image is smaller by 1 pixel on each side",
-              "<strong>Strategy 2 — Zero padding:</strong> Treat missing pixels as 0 (black). Preserves image size but may darken edges",
-              "<strong>Strategy 3 — Mirror padding:</strong> Reflect border pixels symmetrically. Best for natural-looking results",
-              "<strong>Strategy 4 — Replicate padding:</strong> Extend the last known pixel value outward",
-              "<strong>Key point:</strong> Zero padding is simplest but can introduce edge artifacts"
+              "<strong>The Problem:</strong> When you try to put a 3x3 magic grid over a pixel sitting right on the absolute edge of the picture frame... half the grid hangs off into empty space! We don't have numbers for the empty space.",
+              "<strong>Strategy 1: Ignore them! (Crop out the border)</strong> Just don't apply the filter to the outermost pixels. *Result:* Your final image becomes slightly smaller than the original.",
+              "<strong>Strategy 2: Zero-Padding (The Black Border)</strong> Pretend the empty space outside the image is filled entirely with zeroes (black pixels). *Result:* It's mathematically easy, but since 0 means black, you might accidentally create a dark, shadowy halo around the edge of your image.",
+              "<strong>Strategy 3: Mirror-Padding (The Reflection)</strong> Pretend the edge of the image is a mirror, and reflect the inside pixels to the outside. *Result:* Very natural, no dark halos, but slightly harder to program.",
+              "<strong>Strategy 4: Replicate (The Smear)</strong> Just take the very last pixel on the edge and stretch it outward over and over. *Result:* Also fixes the dark halo problem, looking quite natural."
             ],
-            "answer": "Edge pixels lack a complete neighbourhood. Strategies: 1) Ignore borders — skip filtering, output is smaller. 2) Zero padding — fill missing values with 0, may darken edges. 3) Mirror padding — reflect border pixels, natural-looking. 4) Replicate — extend last pixel value.",
-            "tip": "🎯 Name at least TWO strategies and explain the visual effect of each. Zero padding is the most commonly asked about in exams."
+            "answer": "Edge pixels don't have a full 3x3 set of neighbors because they sit on the image boundary. \n1) Zero Padding: We pretend the missing outside pixels are '0' (black). This is easy but creates a dark, unnatural border artifact. \n2) Mirror Padding: We reflect the inner image pixels outward like a mirror. This creates a very natural border without darkening the edges.",
+            "tip": "🎯 Zero Padding is the most common mathematical strategy asked on exams. Always mention that it causes a 'dark border artifact'."
           },
           {
             "part": "d",
             "marks": 5,
             "question": "Given the pixel neighbourhood [1,10,5; 2,12,6; 2,4,10], apply zero-padding and calculate the filtered value for the top-left corner pixel (value=1) using the same Gaussian kernel.",
             "steps": [
-              "<strong>Step 1 — Identify neighbourhood:</strong> Corner pixel at (0,0). Needs pixels at (-1,-1), (-1,0), (-1,1), (0,-1), (1,-1)",
-              "<strong>Step 2 — Apply zero padding:</strong> Missing values become 0. Neighbourhood: [0,0,0; 0,1,10; 0,2,12]",
-              "<strong>Step 3 — Multiply with Gaussian kernel:</strong>",
-              "  Top: 0×1 + 0×2 + 0×1 = 0",
-              "  Mid: 0×2 + 1×4 + 10×2 = 24",
-              "  Bot: 0×1 + 2×2 + 12×1 = 16",
-              "<strong>Step 4 — Sum:</strong> 0 + 24 + 16 = 40",
-              "<strong>Step 5 — Divide:</strong> 40 ÷ 16 = 2.5 ≈ <strong>3</strong>",
-              "<strong>Step 6 — Note:</strong> Zero padding zeros pull the average down, demonstrating the edge artifact problem"
+              "<strong>Concept:</strong> We are pretending our pixel '1' is sitting in the absolute top-left corner of the computer screen. This means anything above it, or to the left of it, DOES NOT EXIST.",
+              "<strong>Step 1 — See the missing space:</strong> If '1' is the center, its top-left, top-middle, top-right, middle-left, and bottom-left neighbors are off-screen.",
+              "<strong>Step 2 — Apply Zero-Padding:</strong> We replace all those off-screen pixels with heavily bolded zeroes.",
+              "  • [ 0, 0, 0 ]",
+              "  • [ 0, 1, 10 ]",
+              "  • [ 0, 2, 12 ]",
+              "<strong>Step 3 — Multiply by the Gaussian magic grid:</strong>",
+              "  • Top Row: 0×1 + 0×2 + 0×1 = 0",
+              "  • Middle Row: 0×2 + <strong>1×4</strong> (our center!) + 10×2 = 24",
+              "  • Bottom Row: 0×1 + 2×2 + 12×1 = 16",
+              "<strong>Step 4 — Add it up:</strong> 0 + 24 + 16 = 40",
+              "<strong>Step 5 — Scale it down:</strong> Divide by 16 (the grid total). 40 ÷ 16 = 2.5",
+              "<strong>Step 6 — Round it:</strong> 2.5 rounds to <strong>3</strong>.",
+              "<strong>Conclusion:</strong> Because we padded with massive amounts of zeroes, the brightness plummeted from a warm 12 (in part A) down to a dark 3!"
             ],
-            "answer": "With zero padding: neighbourhood [0,0,0; 0,1,10; 0,2,12]. Gaussian filter: (0+0+0+0+4+20+0+4+12)/16 = 40/16 = 2.5 ≈ 3.",
-            "tip": "🎯 Draw out the padded neighbourhood explicitly. Show each multiplication step for full marks."
+            "answer": "If '1' is surrounded by blank space on the top and left, zero-padding turns that blank space into 0s. The new 3x3 grid is [0,0,0; 0,1,10; 0,2,12]. Applying the filter: (0+0+0 + 0+4+20 + 0+4+12) = 40. Divide by 16 = 2.5, which rounds to 3.",
+            "tip": "🎯 Draw out the new padded grid exactly like I did in Step 2. Then show the math. This proves you understand what 'padding' actually visually does to a corner!"
           }
         ]
       },
@@ -191,65 +215,77 @@
             "marks": 6,
             "question": "Explain why some LCD displays use an RGBG (PenTile) subpixel arrangement instead of standard RGB. What advantage does the extra green subpixel provide?",
             "steps": [
-              "<strong>Standard RGB:</strong> Each pixel has Red, Green, Blue subpixels in equal number",
-              "<strong>RGBG/PenTile:</strong> Each pixel has Red, Green, Blue, Green — double the green subpixels",
-              "<strong>Why extra green?</strong> Human vision is MOST sensitive to green wavelengths (~555nm peak)",
-              "<strong>Science:</strong> The luminosity function V(λ) shows green contributes ~59% of perceived brightness",
-              "<strong>Benefit:</strong> More green subpixels = higher perceived sharpness at lower manufacturing cost",
-              "<strong>Application:</strong> AMOLED displays use PenTile to reduce subpixel count while maintaining perceived resolution"
+              "<strong>Concept:</strong> Think of a TV screen as millions of tiny, colorful lightbulbs (subpixels). Normally, they are grouped in sets of three: Red, Green, and Blue (RGB). But a 'PenTile' screen uses a trick: it groups them as Red, Green, Blue, GREEN (RGBG).",
+              "<strong>The Human Eye Trick:</strong> Why double the green? Because the human eye is actually heavily biased! We evolved to see green wavelengths (like leaves and grass) much better than red or blue.",
+              "<strong>The Mathematics:</strong> Green light physically contributes about 59% of what your brain perceives as 'brightness'.",
+              "<strong>The Benefit:</strong> By packing in more green bulbs, the screen looks incredibly sharp and bright to human eyes, even if the manufacturer actually builds fewer total bulbs than a normal RGB layout.",
+              "<strong>The Result:</strong> The company saves money on manufacturing, and your eye is easily tricked into seeing a beautifully crisp, high-resolution display."
             ],
-            "answer": "RGBG doubles green subpixels because human vision peaks at ~555nm (green). Green contributes ~59% of perceived brightness, so extra green increases perceived sharpness while reducing total subpixel count and manufacturing cost.",
-            "tip": "🎯 Mention the peak sensitivity wavelength (555nm) and the luminosity function for top marks."
+            "answer": "RGBG (PenTile) doubles the green subpixels because the human eye is most sensitive to green light (~555nm wavelength). Green contributes ~59% to perceived brightness. This layout tricks the eye into seeing high sharpness while allowing manufacturers to use fewer total subpixels, saving power and cost.",
+            "tip": "🎯 Always mention 'human eye sensitivity' and that green contributes '59% of brightness'. This shows you understand the biological reason behind the hardware design."
           },
           {
             "part": "b",
             "marks": 8,
             "question": "Using homogeneous coordinates, write the 3×3 matrices for: (i) translating by (5,3), (ii) scaling by (2,3), and (iii) rotating by 45°. Explain why the order of matrix multiplication matters.",
             "steps": [
-              "<strong>Translation T(5,3):</strong><br>[1, 0, 5]<br>[0, 1, 3]<br>[0, 0, 1]",
-              "<strong>Scaling S(2,3):</strong><br>[2, 0, 0]<br>[0, 3, 0]<br>[0, 0, 1]",
-              "<strong>Rotation R(45°):</strong> cos45°=0.707, sin45°=0.707<br>[0.707, -0.707, 0]<br>[0.707, 0.707, 0]<br>[0, 0, 1]",
-              "<strong>Combined:</strong> M = T × S × R (rightmost applied first)",
-              "<strong>Why order matters:</strong> Matrix multiplication is NOT commutative (A×B ≠ B×A)",
-              "<strong>Example:</strong> Rotate then translate → moves the rotated object. Translate then rotate → orbits the object around the origin. Completely different!",
-              "<strong>Convention:</strong> Read right-to-left. T×S×R means: first Rotate, then Scale, then Translate"
+              "<strong>Concept:</strong> Imagine having a robot arm moving a box. A 'Matrix' is just a math instruction card you hand to the robot. Homogeneous matrices use a 3x3 grid because it lets us combine multiple instruction cards together smoothly.",
+              "<strong>Instruction 1: Translation (Sliding the box over):</strong> We slide the box 5 steps right, and 3 steps up.",
+              "  [1, 0, <strong>5</strong>]",
+              "  [0, 1, <strong>3</strong>]",
+              "  [0, 0, 1]",
+              "<strong>Instruction 2: Scaling (Stretching the box):</strong> We stretch it 2x wider and 3x taller.",
+              "  [<strong>2</strong>, 0, 0]",
+              "  [0, <strong>3</strong>, 0]",
+              "  [0, 0, 1]",
+              "<strong>Instruction 3: Rotation (Spinning the box):</strong> We spin it 45 degrees. The math involves sines and cosines (cos(45) = 0.707).",
+              "  [<strong>0.707</strong>, <strong>-0.707</strong>, 0]",
+              "  [<strong>0.707</strong>, <strong>0.707</strong>, 0]",
+              "  [0, 0, 1]",
+              "<strong>Why Order Matters (The Socks and Shoes Rule):</strong> Putting on your socks and then your shoes works great. Putting on your shoes and THEN your socks is a disaster! Order matters. If you spin a house and then slide it, it looks normal. If you slide the house far away, and THEN spin it around the origin, the house will orbit in a massive circle! Matrix math is non-commutative (A×B does not equal B×A)."
             ],
-            "answer": "T(5,3)=[1,0,5; 0,1,3; 0,0,1]. S(2,3)=[2,0,0; 0,3,0; 0,0,1]. R(45°)=[0.707,-0.707,0; 0.707,0.707,0; 0,0,1]. Order matters because multiplication is non-commutative — the rightmost matrix is applied first.",
-            "tip": "🎯 Write each matrix explicitly. State that order matters because multiplication is non-commutative. Give a concrete example."
+            "answer": "T(5,3)=[1,0,5; 0,1,3; 0,0,1]. S(2,3)=[2,0,0; 0,3,0; 0,0,1]. R(45°)=[0.707,-0.707,0; 0.707,0.707,0; 0,0,1]. Order matters because matrix multiplication is non-commutative. For example, moving an object and then spinning it gives a completely different result than spinning it first and then moving it.",
+            "tip": "🎯 Write out the 3x3 grids exactly as shown. For the 'order matters' part, use the word 'non-commutative' to sound instantly professional."
           },
           {
             "part": "c",
             "marks": 6,
             "question": "Explain the difference between interlaced and progressive scanning in video. Discuss the advantages and disadvantages of each.",
             "steps": [
-              "<strong>Progressive:</strong> Draws EVERY line of the frame sequentially (1, 2, 3... n)",
-              "<strong>Interlaced:</strong> Draws odd lines first (field 1), then even lines (field 2) = one full frame",
-              "<strong>Interlaced ✅:</strong> Halves bandwidth — each field is half the data of a full frame",
-              "<strong>Interlaced ✅:</strong> Appears smoother at low bandwidth (60 fields/sec vs 30 frames/sec)",
-              "<strong>Interlaced ❌:</strong> Causes combing/tearing artifacts on fast-moving objects",
-              "<strong>Progressive ✅:</strong> No combing artifacts, cleaner for digital displays",
-              "<strong>Progressive ❌:</strong> Requires full bandwidth for each frame",
-              "<strong>Note:</strong> Modern displays (LCD, OLED) are progressive — interlacing is legacy (CRT/broadcast TV)"
+              "<strong>Concept:</strong> Think of a video as a painter painting a wall very fast. A TV screen has 1,080 horizontal lines (blinds) making up the picture.",
+              "<strong>Progressive Scanning (The Normal Painter):</strong> The painter paints line 1, then line 2, then line 3, all the way to the bottom. This creates a very clean, sharp picture. But it requires the painter to work REALLY fast, requiring huge internet/cable bandwidth.",
+              "<strong>Interlaced Scanning (The Clever Painter):</strong> The painter only paints the ODD lines (1,3,5...). Then they rush back to the top and paint the EVEN lines (2,4,6...) to fill in the gaps. Our slow human eyes blend them together into one picture!",
+              "<strong>Interlaced Advantage:</strong> It cuts the required internet speed/radio bandwidth exactly in HALF. This was crucial for old, slow TV broadcasts.",
+              "<strong>Interlaced Disadvantage:</strong> If someone throws a baseball across the screen, by the time the painter paints the even lines, the ball has moved! This creates ugly jagged, 'comb-like' visual errors on fast-moving objects.",
+              "<strong>Conclusion:</strong> Progressive is higher quality but 'heavier'. Interlaced is 'lighter' but creates jagged edges on fast movement."
             ],
-            "answer": "Progressive: all lines drawn sequentially, clean image, no artifacts but needs full bandwidth. Interlaced: odd then even lines as two fields, halves bandwidth but causes combing on fast motion. Modern displays use progressive.",
-            "tip": "🎯 Use the terms 'field' and 'frame' correctly. Mention combing artifacts for interlaced — key exam point."
+            "answer": "Progressive scanning draws every line sequentially for a clean, sharp image, but requires massive bandwidth. Interlaced scanning draws odd lines first, then even lines, cutting bandwidth requirements in half. However, interlacing causes 'combing' (jagged edges) on fast-moving objects because the object moves between the odd and even drawing phases.",
+            "tip": "🎯 Always mention 'comb artifacts' or 'combing' when talking about interlaced video disadvantages. It's the hallmark technical flaw."
           },
           {
             "part": "d",
             "marks": 5,
             "question": "Point P(2,3) needs to be: first scaled by (2,2), then translated by (10,5). Write the combined transformation matrix and calculate P's final position.",
             "steps": [
-              "<strong>Step 1 — Homogeneous coordinates:</strong> P = [2, 3, 1]ᵀ",
-              "<strong>Step 2 — Scale matrix:</strong> S(2,2) = [2,0,0; 0,2,0; 0,0,1]",
-              "<strong>Step 3 — Translation matrix:</strong> T(10,5) = [1,0,10; 0,1,5; 0,0,1]",
-              "<strong>Step 4 — Combined:</strong> M = T × S (translate AFTER scale, so T is on the LEFT)",
-              "<strong>Step 5 — Multiply:</strong> M = [2,0,10; 0,2,5; 0,0,1]",
-              "<strong>Step 6 — Apply:</strong> M × P = [2×2+0×3+10×1, 0×2+2×3+5×1, 1] = [14, 11, 1]",
-              "<strong>Step 7 — Final position:</strong> P' = (14, 11)",
-              "<strong>Verify:</strong> Scale first: (2,3)→(4,6). Then translate: (4+10, 6+5) = (14,11) ✓"
+              "<strong>Concept:</strong> We are starting at coordinates (2, 3). We have two instruction cards (matrices): Scale (Stretch) and Translate (Slide).",
+              "<strong>The Golden Rule of Matrices:</strong> We always read instructions starting from the RIGHT side. Since we want to Scale <i>first</i>, Scale goes on the right. Translate goes on the left. [Translate] × [Scale].",
+              "<strong>Step 1 — The Setup:</strong>",
+              "  Translate Matrix: [1,0,10; 0,1,5; 0,0,1]",
+              "  Scale Matrix: [2,0,0; 0,2,0; 0,0,1]",
+              "  Point P: [2, 3, 1] (We add a '1' at the end to make the math work)",
+              "<strong>Step 2 — Combine the Instruction Cards:</strong>",
+              "  Combined Matrix = [Translate] × [Scale]",
+              "  Resulting Combined Matrix = [2, 0, 10; 0, 2, 5; 0, 0, 1]",
+              "<strong>Step 3 — Give the instruction to Point P:</strong>",
+              "  New X = (2 × 2) + (0 × 3) + (10 × 1) = 4 + 0 + 10 = <strong>14</strong>",
+              "  New Y = (0 × 2) + (2 × 3) + (5 × 1) = 0 + 6 + 5 = <strong>11</strong>",
+              "<strong>Let's use common sense to double check!</strong>",
+              "  1. Start at (2, 3).",
+              "  2. Scale by 2x: (2×2, 3×2) = (4, 6).",
+              "  3. Translate (slide) by 10 and 5: (4+10, 6+5) = <strong>(14, 11)</strong>. The math works perfectly!"
             ],
-            "answer": "M = T×S = [2,0,10; 0,2,5; 0,0,1]. M × [2,3,1]ᵀ = [14, 11, 1]. Final: P'(14, 11). Verified: scale (2,3)→(4,6), translate (4+10, 6+5)=(14,11).",
-            "tip": "🎯 Show matrix multiplication step by step, then verify by doing it in parts (scale first, translate second)."
+            "answer": "The combined matrix is M = T × S = [2,0,10; 0,2,5; 0,0,1]. We multiply this matrix by point P [2,3,1], resulting in a final position of [14, 11, 1]. The new coordinates are P' (14, 11).",
+            "tip": "🎯 Even if you get confused by matrix multiplication, you can usually solve the problem using basic logic (just multiply X by 2, then add 10). Show the basic logic check at the end to prove you know the answer is right!"
           }
         ]
       },
