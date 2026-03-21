@@ -5,9 +5,11 @@ const app = {
   currentModule: null,
   courses: [],
   users: [],
+  mockData: null,
   masterPassword: "hardwork",
   init() {
     this.loadData();
+    this.loadMockData();
     this.setupEventListeners();
   },
   loadData() {
@@ -18,6 +20,14 @@ const app = {
         this.users = data.users;
       })
       .catch(err => console.error('Failed to load course data:', err));
+  },
+  loadMockData() {
+    fetch('./data/mock.json')
+      .then(res => res.json())
+      .then(data => {
+        this.mockData = data.mockExam;
+      })
+      .catch(err => console.error('Failed to load mock data:', err));
   },
   setupEventListeners() {
     document.getElementById('loginBtn').addEventListener('click', () => this.handleLogin());
@@ -32,6 +42,7 @@ const app = {
     document.getElementById('closeExamBtn').addEventListener('click', () => this.hideExam());
     document.getElementById('submitExamBtn').addEventListener('click', () => this.submitExam());
     document.getElementById('pdfFullscreenBtn')?.addEventListener('click', () => this.togglePdfFullscreen());
+    document.getElementById('mockExamBtn')?.addEventListener('click', () => this.showMock());
   },
   handleLogin() {
     const pin = document.getElementById('pinInput').value.trim();
@@ -153,6 +164,7 @@ const app = {
   showCourseOverview() {
     document.getElementById('moduleArea').hidden = true;
     document.getElementById('examArea').hidden = true;
+    document.getElementById('mockArea').hidden = true;
     document.getElementById('courseOverview').hidden = false;
 
     document.getElementById('courseTitle').textContent = `📖 ${this.currentCourse.title}`;
@@ -180,6 +192,7 @@ const app = {
   renderModule() {
     document.getElementById('courseOverview').hidden = true;
     document.getElementById('examArea').hidden = true;
+    document.getElementById('mockArea').hidden = true;
     document.getElementById('moduleArea').hidden = false;
 
     const mod = this.currentModule;
@@ -304,9 +317,156 @@ const app = {
     }
     navDiv.innerHTML = nav;
   },
+  // ========== MOCK EXAM SECTION ==========
+  showMock() {
+    if (!this.mockData) {
+      alert('Mock data is still loading. Please try again.');
+      return;
+    }
+
+    document.getElementById('courseOverview').hidden = true;
+    document.getElementById('moduleArea').hidden = true;
+    document.getElementById('examArea').hidden = true;
+    document.getElementById('mockArea').hidden = false;
+
+    const mock = this.mockData;
+    document.getElementById('mockTitle').textContent = `📝 ${mock.title}`;
+    document.getElementById('mockDescription').textContent = mock.description;
+
+    document.getElementById('mockMeta').innerHTML = `
+      <div class="tag" style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">⏱ ${mock.timeAllowed}</div>
+      <div class="tag" style="background:linear-gradient(135deg,#f093fb,#f5576c);color:white;">📊 ${mock.totalMarks} Total Marks</div>
+      <div class="tag" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#1a202c;">📝 ${mock.questions.length} Questions</div>
+      <div class="tag" style="background:linear-gradient(135deg,#fa709a,#fee140);color:#1a202c;">🎯 Step-by-Step Solutions</div>
+    `;
+
+    const container = document.getElementById('mockQuestions');
+    container.innerHTML = mock.questions.map((q, qIdx) => `
+      <div class="mock-question" style="margin-bottom:32px;border:2px solid #e2e8f0;border-radius:16px;overflow:hidden;">
+        <!-- Question Header -->
+        <div style="padding:20px 24px;background:linear-gradient(135deg,${this.getMockGradient(qIdx)});color:white;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:1.2rem;">${q.title}</h3>
+            <span style="background:rgba(255,255,255,0.25);padding:4px 12px;border-radius:20px;font-size:0.85rem;font-weight:600;">${q.marks} marks</span>
+          </div>
+        </div>
+
+        <!-- PDF Slides Gallery -->
+        ${q.slides && q.slides.length > 0 ? `
+          <div style="padding:16px 24px;background:#f7fafc;border-bottom:1px solid #e2e8f0;">
+            <h4 style="margin:0 0 12px 0;color:#4a5568;font-size:0.9rem;">📄 Reference Slides from Class:</h4>
+            <div class="mock-slides-gallery" style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;">
+              ${q.slides.map((slide, sIdx) => `
+                <div style="flex-shrink:0;text-align:center;">
+                  <img src="${slide.src}" alt="${slide.caption}" 
+                    style="height:180px;border-radius:8px;border:2px solid #e2e8f0;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;"
+                    onclick="this.style.height=this.style.height==='180px'?'500px':'180px'"
+                    onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.15)';"
+                    onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';"
+                  />
+                  <p style="margin:6px 0 0;font-size:0.75rem;color:#718096;max-width:200px;">${slide.caption}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Question Parts -->
+        <div style="padding:20px 24px;">
+          ${q.parts.map((part, pIdx) => `
+            <div class="mock-part" style="margin-bottom:24px;padding:20px;background:linear-gradient(135deg,#f7fafc,#edf2f7);border-left:4px solid ${this.getPartColor(qIdx)};border-radius:0 12px 12px 0;">
+              <!-- Part Header -->
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+                <span style="background:${this.getPartColor(qIdx)};color:white;padding:3px 10px;border-radius:12px;font-size:0.8rem;font-weight:700;">Part ${part.part.toUpperCase()} • ${part.marks} marks</span>
+              </div>
+
+              <!-- Question Text -->
+              <p style="margin:0 0 16px;font-size:1rem;color:#1a202c;line-height:1.6;font-weight:500;">${part.question}</p>
+
+              <!-- Step-by-Step Solution (collapsible) -->
+              <button class="mock-steps-btn" data-mock-steps="q${qIdx}p${pIdx}"
+                style="width:100%;padding:10px 16px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:0.9rem;transition:all 0.2s;margin-bottom:8px;"
+                onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 12px rgba(102,126,234,0.4)';"
+                onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none';">
+                📋 Show Step-by-Step Solution
+              </button>
+              <div class="mock-steps" data-mock-answer="q${qIdx}p${pIdx}" hidden>
+                <div style="background:white;border-radius:10px;padding:16px;margin-top:8px;border:1px solid #e2e8f0;">
+                  ${part.steps.map((step, sIdx) => `
+                    <div style="display:flex;gap:12px;padding:10px 0;${sIdx < part.steps.length-1 ? 'border-bottom:1px solid #f0f0f0;':''}">
+                      <span style="flex-shrink:0;width:28px;height:28px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">${sIdx+1}</span>
+                      <div style="flex:1;color:#2d3748;font-size:0.92rem;line-height:1.6;">${step}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Final Answer -->
+                <div style="margin-top:12px;padding:14px;background:linear-gradient(135deg,#ecfccb,#d9f99d);border-radius:10px;border-left:4px solid #22c55e;">
+                  <strong style="color:#166534;display:block;margin-bottom:6px;">✅ Model Answer:</strong>
+                  <p style="margin:0;color:#15803d;font-size:0.92rem;line-height:1.6;">${part.answer}</p>
+                </div>
+
+                <!-- Exam Tip -->
+                <div style="margin-top:10px;padding:12px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:10px;border-left:4px solid #f59e0b;">
+                  <p style="margin:0;color:#92400e;font-size:0.85rem;line-height:1.5;">${part.tip}</p>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // Add click handlers for step toggles
+    container.querySelectorAll('.mock-steps-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-mock-steps');
+        const answerEl = container.querySelector(`[data-mock-answer="${key}"]`);
+        const isHidden = answerEl.hasAttribute('hidden');
+        if (isHidden) {
+          answerEl.removeAttribute('hidden');
+          btn.textContent = '🔽 Hide Solution';
+          btn.style.background = 'linear-gradient(135deg, #48bb78, #38a169)';
+        } else {
+          answerEl.setAttribute('hidden', '');
+          btn.textContent = '📋 Show Step-by-Step Solution';
+          btn.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+        }
+      });
+    });
+
+    // Update progress area
+    document.getElementById('progressInfo').innerHTML = `
+      <strong style="display: block; margin-bottom: 8px;">📝 Mock Exam Mode</strong>
+      <p style="margin: 0; font-size: 0.85rem; color: #718096;">Practice with step-by-step solutions</p>
+    `;
+  },
+  hideMock() {
+    document.getElementById('mockArea').hidden = true;
+    if (this.currentCourse) {
+      this.showCourseOverview();
+    } else {
+      document.getElementById('courseOverview').hidden = false;
+    }
+  },
+  getMockGradient(idx) {
+    const gradients = [
+      '#667eea, #764ba2',
+      '#f093fb, #f5576c',
+      '#43e97b, #38f9d7',
+      '#fa709a, #fee140'
+    ];
+    return gradients[idx % gradients.length];
+  },
+  getPartColor(idx) {
+    const colors = ['#667eea', '#f5576c', '#43e97b', '#fa709a'];
+    return colors[idx % colors.length];
+  },
+  // ========== EXAM SECTION ==========
   showExam() {
     document.getElementById('courseOverview').hidden = true;
     document.getElementById('moduleArea').hidden = true;
+    document.getElementById('mockArea').hidden = true;
     document.getElementById('examArea').hidden = false;
 
     const exam = this.currentCourse.exam;
@@ -389,3 +549,4 @@ const app = {
 
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => app.init());
+

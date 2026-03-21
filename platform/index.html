@@ -48,6 +48,8 @@
         <h3>Your Courses</h3>
         <ul id="courseList" class="course-list"></ul>
         <div class="divider"></div>
+        <button id="mockExamBtn" class="mock-btn" style="width:100%;margin-bottom:12px;padding:12px;background:linear-gradient(135deg,#f093fb,#f5576c);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:0.95rem;letter-spacing:0.3px;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='scale(1.03)';this.style.boxShadow='0 4px 15px rgba(240,93,251,0.4)';" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';">📝 Mock TCA Exam</button>
+        <div class="divider"></div>
         <h3>Progress</h3>
         <div class="progress" id="progressInfo">Select a module to begin.</div>
       </aside>
@@ -126,6 +128,18 @@
             <button id="submitExamBtn" class="primary" type="button">Submit Exam</button>
             <div id="examResult" class="result" hidden></div>
           </div>
+        </div>
+
+        <div id="mockArea" class="card" hidden>
+          <div class="module-header">
+            <div>
+              <h2 id="mockTitle" style="background: linear-gradient(135deg,#f093fb,#f5576c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem;">📝 Mock TCA Exam</h2>
+              <p id="mockDescription" class="muted"></p>
+            </div>
+            <button id="closeMockBtn" class="ghost" onclick="app.hideMock()">← Back to Courses</button>
+          </div>
+          <div id="mockMeta" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;"></div>
+          <div id="mockQuestions"></div>
         </div>
       </section>
     </section>

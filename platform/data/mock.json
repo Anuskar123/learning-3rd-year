@@ -1,0 +1,328 @@
+{
+  "mockExam": {
+    "title": "CSY3010 Media Technology - Mock TCA Exam",
+    "description": "Complete mock exam with 4 questions covering lossless encoding, spatial filtering, graphics manipulation, and image concepts. Practice with step-by-step solutions to achieve a perfect score.",
+    "totalMarks": 100,
+    "timeAllowed": "2 hours",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Question 1: Lossless Encoding",
+        "marks": 25,
+        "slides": [
+          { "src": "./images/huffman_coding.png", "caption": "Huffman Coding Process (Reference Diagram)" },
+          { "src": "./images/lzw_compression.png", "caption": "LZW Compression Steps (Reference Diagram)" }
+        ],
+        "parts": [
+          {
+            "part": "a",
+            "marks": 8,
+            "question": "Using the string 'ina mina nami mina', construct a Huffman coding table. Show the frequency analysis, tree construction, and final binary codes for each character.",
+            "steps": [
+              "<strong>Step 1 — Count frequencies:</strong> Go through the string character by character: i=3, n=3, a=4, space=3, m=2 (total 18 characters including spaces)",
+              "<strong>Step 2 — Sort ascending:</strong> m(2), i(3), n(3), space(3), a(4)",
+              "<strong>Step 3 — Build tree:</strong> Combine two lowest: m(2)+i(3)=node(5). Then n(3)+space(3)=node(6). Then a(4)+node(5)=node(9). Then node(6)+node(9)=root(15)",
+              "<strong>Step 4 — Assign codes:</strong> Left=0, Right=1 at each branch. Read codes from root to leaf",
+              "<strong>Step 5 — Example codes:</strong> a=00, m=010, i=011, n=10, space=11 (exact codes depend on your tree structure)",
+              "<strong>Step 6 — Verify:</strong> Most frequent character 'a' gets the shortest code (2 bits). Least frequent 'm' gets longer code (3 bits). ✓"
+            ],
+            "answer": "Frequency table: a(4), i(3), n(3), space(3), m(2). Build Huffman tree by repeatedly combining the two lowest-frequency nodes. Final coding table assigns shorter codes to more frequent characters. Example: a=00, n=10, space=11, i=010, m=011.",
+            "tip": "🎯 Always start by counting character frequencies carefully. Build the tree bottom-up, combining the two smallest frequencies first. Show the tree diagram for full marks."
+          },
+          {
+            "part": "b",
+            "marks": 7,
+            "question": "Encode the string 'ina mina nami mina' using your Huffman codes. Calculate the compression ratio compared to 8-bit ASCII encoding.",
+            "steps": [
+              "<strong>Step 1 — Original size:</strong> 18 characters × 8 bits = 144 bits",
+              "<strong>Step 2 — Encode each character:</strong> i=010, n=10, a=00, space=11, m=011, i=010, n=10, a=00...",
+              "<strong>Step 3 — Full encoding:</strong> 010·10·00·11·011·010·10·00·11·10·00·011·010·11·011·010·10·00",
+              "<strong>Step 4 — Count encoded bits:</strong> 3+2+2+2+3+3+2+2+2+2+2+3+3+2+3+3+2+2 = 43 bits",
+              "<strong>Step 5 — Compression ratio:</strong> = Original / Compressed = 144 / 43 ≈ 3.35:1",
+              "<strong>Step 6 — Space saving:</strong> = (144−43)/144 × 100 = 70.1% reduction"
+            ],
+            "answer": "Original: 18 × 8 = 144 bits. Huffman encoded: ~43 bits. Compression ratio ≈ 3.35:1, achieving about 70% space saving.",
+            "tip": "🎯 Show your working clearly. State the formula: compression ratio = original_size / compressed_size."
+          },
+          {
+            "part": "c",
+            "marks": 5,
+            "question": "Apply LZW compression to the string 'ABABABA'. Show the dictionary building process and the output codes at each step.",
+            "steps": [
+              "<strong>Step 1 — Initialize dictionary:</strong> A=0, B=1",
+              "<strong>Step 2 — Read 'A', look ahead 'B':</strong> 'AB' not in dict → Output <code>0</code> (A), Add AB=2",
+              "<strong>Step 3 — Read 'B', look ahead 'A':</strong> 'BA' not in dict → Output <code>1</code> (B), Add BA=3",
+              "<strong>Step 4 — Read 'A', look ahead 'B':</strong> 'AB' IS in dict → Continue. 'ABA' not in dict → Output <code>2</code> (AB), Add ABA=4",
+              "<strong>Step 5 — Read 'A', no more input:</strong> → Output <code>0</code> (A)",
+              "<strong>Step 6 — Final output:</strong> [0, 1, 2, 0] — 4 codes instead of 7 characters"
+            ],
+            "answer": "Initial dict: A=0, B=1. Process: Output 0(A), add AB=2. Output 1(B), add BA=3. Output 2(AB), add ABA=4. Output 0(A). Final codes: [0, 1, 2, 0].",
+            "tip": "🎯 LZW grows the dictionary dynamically. Always try to find the longest string already in the dictionary before outputting a code."
+          },
+          {
+            "part": "d",
+            "marks": 5,
+            "question": "Discuss the advantages and disadvantages of Huffman coding versus LZW compression.",
+            "steps": [
+              "<strong>Huffman ✅:</strong> Optimal prefix codes for known symbol frequencies",
+              "<strong>Huffman ✅:</strong> Simple to decode (follow binary tree from root)",
+              "<strong>Huffman ❌:</strong> Requires pre-scan to compute frequencies (two-pass algorithm)",
+              "<strong>Huffman ❌:</strong> Must transmit the code table with the compressed data",
+              "<strong>LZW ✅:</strong> Single-pass algorithm (no need to pre-scan data)",
+              "<strong>LZW ✅:</strong> Dictionary built dynamically — no need to transmit it separately",
+              "<strong>LZW ❌:</strong> Requires more memory for dictionary storage",
+              "<strong>LZW ❌:</strong> Less efficient for very short strings (dictionary overhead)"
+            ],
+            "answer": "Huffman: Optimal for known frequencies, simple decoding, but requires two passes and code table must be transmitted. LZW: Single-pass, adaptive, dictionary not transmitted, but needs more memory and has overhead for short inputs. Both are lossless.",
+            "tip": "🎯 Structure your answer: 2 advantages and 2 disadvantages for each method. Use a comparison table format."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "title": "Question 2: Spatial Filtering",
+        "marks": 25,
+        "slides": [
+          { "src": "./images/q2_correlation_kernel.png", "caption": "PDF Slide: Spatial Filtering with Correlation Kernel" },
+          { "src": "./images/q2_spatial_filtering.png", "caption": "PDF Slide: Spatial Filtering Process" },
+          { "src": "./images/q2_gaussian_filter.png", "caption": "PDF Slide: Weighted Smoothing (Gaussian) Filters" },
+          { "src": "./images/q2_edges_problem.png", "caption": "PDF Slide: Edge Handling Problems" },
+          { "src": "./images/q2_edge_solutions.png", "caption": "PDF Slide: Edge Pixel Solutions" },
+          { "src": "./images/q2_smoothing_example.png", "caption": "PDF Slide: Smoothing Example with Thresholding" }
+        ],
+        "parts": [
+          {
+            "part": "a",
+            "marks": 8,
+            "question": "Given a 5×5 image section and a 3×3 Gaussian kernel with weights [1,2,1; 2,4,2; 1,2,1] (divided by 16), calculate the new brightness value for the centre pixel. The 3×3 neighbourhood values are: [1,10,5; 2,12,6; 2,4,10].",
+            "steps": [
+              "<strong>Step 1 — Setup:</strong> Write pixel values and kernel weights side by side",
+              "<strong>Step 2 — Multiply (top row):</strong> 1×1=1, 10×2=20, 5×1=5",
+              "<strong>Step 3 — Multiply (mid row):</strong> 2×2=4, 12×4=48, 6×2=12",
+              "<strong>Step 4 — Multiply (bot row):</strong> 2×1=2, 4×2=8, 10×1=10",
+              "<strong>Step 5 — Sum all products:</strong> 1+20+5+4+48+12+2+8+10 = <strong>110</strong>",
+              "<strong>Step 6 — Divide by normalizer:</strong> 110 ÷ 16 = 6.875 ≈ <strong>7</strong>",
+              "<strong>Step 7 — Interpret:</strong> Original centre=12, new value=7. The filter smoothed/blurred the pixel ✓"
+            ],
+            "answer": "(1×1 + 10×2 + 5×1 + 2×2 + 12×4 + 6×2 + 2×1 + 4×2 + 10×1) / 16 = 110/16 = 6.875 ≈ 7. The Gaussian filter reduces the centre pixel from 12 to 7, demonstrating its smoothing/blurring effect.",
+            "tip": "🎯 Lay out your calculation as a grid multiplication. Show every individual product — this is where marks come from."
+          },
+          {
+            "part": "b",
+            "marks": 5,
+            "question": "Describe the general effect of this Gaussian filter on the image. How does it differ from a mean (box) filter?",
+            "steps": [
+              "<strong>Gaussian effect:</strong> Smooths/blurs the image by weighted averaging with neighbours",
+              "<strong>Key difference:</strong> Gaussian gives MORE weight to the centre pixel (4/16) and nearby pixels",
+              "<strong>Result:</strong> Preserves local detail better than a mean filter",
+              "<strong>Mean filter:</strong> All 9 weights are equal (1/9 each) — flat uniform averaging",
+              "<strong>Mean result:</strong> Produces more aggressive blurring — treats centre same as far corners",
+              "<strong>Summary:</strong> Gaussian = natural bell-curve blur. Mean = uniform flat blur"
+            ],
+            "answer": "The Gaussian filter smooths/blurs but preserves more local detail than a mean filter because it gives higher weight to the centre pixel (bell-curve distribution). A mean filter uses equal weights (1/9), producing uniform blurring that destroys fine detail more aggressively.",
+            "tip": "🎯 Compare the two filters explicitly. Mention 'bell-curve distribution' for extra marks."
+          },
+          {
+            "part": "c",
+            "marks": 7,
+            "question": "Explain how edge pixels are handled when applying a 3×3 filter. Describe at least two strategies and their effects.",
+            "steps": [
+              "<strong>Problem:</strong> Edge/corner pixels don't have a full 3×3 neighbourhood — pixels outside the image are missing",
+              "<strong>Strategy 1 — Ignore borders:</strong> Don't filter edge pixels. Output image is smaller by 1 pixel on each side",
+              "<strong>Strategy 2 — Zero padding:</strong> Treat missing pixels as 0 (black). Preserves image size but may darken edges",
+              "<strong>Strategy 3 — Mirror padding:</strong> Reflect border pixels symmetrically. Best for natural-looking results",
+              "<strong>Strategy 4 — Replicate padding:</strong> Extend the last known pixel value outward",
+              "<strong>Key point:</strong> Zero padding is simplest but can introduce edge artifacts"
+            ],
+            "answer": "Edge pixels lack a complete neighbourhood. Strategies: 1) Ignore borders — skip filtering, output is smaller. 2) Zero padding — fill missing values with 0, may darken edges. 3) Mirror padding — reflect border pixels, natural-looking. 4) Replicate — extend last pixel value.",
+            "tip": "🎯 Name at least TWO strategies and explain the visual effect of each. Zero padding is the most commonly asked about in exams."
+          },
+          {
+            "part": "d",
+            "marks": 5,
+            "question": "Given the pixel neighbourhood [1,10,5; 2,12,6; 2,4,10], apply zero-padding and calculate the filtered value for the top-left corner pixel (value=1) using the same Gaussian kernel.",
+            "steps": [
+              "<strong>Step 1 — Identify neighbourhood:</strong> Corner pixel at (0,0). Needs pixels at (-1,-1), (-1,0), (-1,1), (0,-1), (1,-1)",
+              "<strong>Step 2 — Apply zero padding:</strong> Missing values become 0. Neighbourhood: [0,0,0; 0,1,10; 0,2,12]",
+              "<strong>Step 3 — Multiply with Gaussian kernel:</strong>",
+              "  Top: 0×1 + 0×2 + 0×1 = 0",
+              "  Mid: 0×2 + 1×4 + 10×2 = 24",
+              "  Bot: 0×1 + 2×2 + 12×1 = 16",
+              "<strong>Step 4 — Sum:</strong> 0 + 24 + 16 = 40",
+              "<strong>Step 5 — Divide:</strong> 40 ÷ 16 = 2.5 ≈ <strong>3</strong>",
+              "<strong>Step 6 — Note:</strong> Zero padding zeros pull the average down, demonstrating the edge artifact problem"
+            ],
+            "answer": "With zero padding: neighbourhood [0,0,0; 0,1,10; 0,2,12]. Gaussian filter: (0+0+0+0+4+20+0+4+12)/16 = 40/16 = 2.5 ≈ 3.",
+            "tip": "🎯 Draw out the padded neighbourhood explicitly. Show each multiplication step for full marks."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "title": "Question 3: Graphics Manipulation",
+        "marks": 25,
+        "slides": [
+          { "src": "./images/q3_homogeneous.png", "caption": "PDF Slide: Homogeneous Coordinates" },
+          { "src": "./images/q3_homogeneous_matrices.png", "caption": "PDF Slide: Translation, Scaling, Rotation Matrices" },
+          { "src": "./images/q3_compound.png", "caption": "PDF Slide: Compound Transformations" },
+          { "src": "./images/q3_order_matters.png", "caption": "PDF Slide: Order of Transformation Matters" },
+          { "src": "./images/q3_interlacing.png", "caption": "PDF Slide: Interlaced Video Concept" },
+          { "src": "./images/q3_interlaced_video.png", "caption": "PDF Slide: Interlaced HD Broadcasting" },
+          { "src": "./images/q3_interlace_diagram.png", "caption": "PDF Slide: Interlacing Diagram" }
+        ],
+        "parts": [
+          {
+            "part": "a",
+            "marks": 6,
+            "question": "Explain why some LCD displays use an RGBG (PenTile) subpixel arrangement instead of standard RGB. What advantage does the extra green subpixel provide?",
+            "steps": [
+              "<strong>Standard RGB:</strong> Each pixel has Red, Green, Blue subpixels in equal number",
+              "<strong>RGBG/PenTile:</strong> Each pixel has Red, Green, Blue, Green — double the green subpixels",
+              "<strong>Why extra green?</strong> Human vision is MOST sensitive to green wavelengths (~555nm peak)",
+              "<strong>Science:</strong> The luminosity function V(λ) shows green contributes ~59% of perceived brightness",
+              "<strong>Benefit:</strong> More green subpixels = higher perceived sharpness at lower manufacturing cost",
+              "<strong>Application:</strong> AMOLED displays use PenTile to reduce subpixel count while maintaining perceived resolution"
+            ],
+            "answer": "RGBG doubles green subpixels because human vision peaks at ~555nm (green). Green contributes ~59% of perceived brightness, so extra green increases perceived sharpness while reducing total subpixel count and manufacturing cost.",
+            "tip": "🎯 Mention the peak sensitivity wavelength (555nm) and the luminosity function for top marks."
+          },
+          {
+            "part": "b",
+            "marks": 8,
+            "question": "Using homogeneous coordinates, write the 3×3 matrices for: (i) translating by (5,3), (ii) scaling by (2,3), and (iii) rotating by 45°. Explain why the order of matrix multiplication matters.",
+            "steps": [
+              "<strong>Translation T(5,3):</strong><br>[1, 0, 5]<br>[0, 1, 3]<br>[0, 0, 1]",
+              "<strong>Scaling S(2,3):</strong><br>[2, 0, 0]<br>[0, 3, 0]<br>[0, 0, 1]",
+              "<strong>Rotation R(45°):</strong> cos45°=0.707, sin45°=0.707<br>[0.707, -0.707, 0]<br>[0.707, 0.707, 0]<br>[0, 0, 1]",
+              "<strong>Combined:</strong> M = T × S × R (rightmost applied first)",
+              "<strong>Why order matters:</strong> Matrix multiplication is NOT commutative (A×B ≠ B×A)",
+              "<strong>Example:</strong> Rotate then translate → moves the rotated object. Translate then rotate → orbits the object around the origin. Completely different!",
+              "<strong>Convention:</strong> Read right-to-left. T×S×R means: first Rotate, then Scale, then Translate"
+            ],
+            "answer": "T(5,3)=[1,0,5; 0,1,3; 0,0,1]. S(2,3)=[2,0,0; 0,3,0; 0,0,1]. R(45°)=[0.707,-0.707,0; 0.707,0.707,0; 0,0,1]. Order matters because multiplication is non-commutative — the rightmost matrix is applied first.",
+            "tip": "🎯 Write each matrix explicitly. State that order matters because multiplication is non-commutative. Give a concrete example."
+          },
+          {
+            "part": "c",
+            "marks": 6,
+            "question": "Explain the difference between interlaced and progressive scanning in video. Discuss the advantages and disadvantages of each.",
+            "steps": [
+              "<strong>Progressive:</strong> Draws EVERY line of the frame sequentially (1, 2, 3... n)",
+              "<strong>Interlaced:</strong> Draws odd lines first (field 1), then even lines (field 2) = one full frame",
+              "<strong>Interlaced ✅:</strong> Halves bandwidth — each field is half the data of a full frame",
+              "<strong>Interlaced ✅:</strong> Appears smoother at low bandwidth (60 fields/sec vs 30 frames/sec)",
+              "<strong>Interlaced ❌:</strong> Causes combing/tearing artifacts on fast-moving objects",
+              "<strong>Progressive ✅:</strong> No combing artifacts, cleaner for digital displays",
+              "<strong>Progressive ❌:</strong> Requires full bandwidth for each frame",
+              "<strong>Note:</strong> Modern displays (LCD, OLED) are progressive — interlacing is legacy (CRT/broadcast TV)"
+            ],
+            "answer": "Progressive: all lines drawn sequentially, clean image, no artifacts but needs full bandwidth. Interlaced: odd then even lines as two fields, halves bandwidth but causes combing on fast motion. Modern displays use progressive.",
+            "tip": "🎯 Use the terms 'field' and 'frame' correctly. Mention combing artifacts for interlaced — key exam point."
+          },
+          {
+            "part": "d",
+            "marks": 5,
+            "question": "Point P(2,3) needs to be: first scaled by (2,2), then translated by (10,5). Write the combined transformation matrix and calculate P's final position.",
+            "steps": [
+              "<strong>Step 1 — Homogeneous coordinates:</strong> P = [2, 3, 1]ᵀ",
+              "<strong>Step 2 — Scale matrix:</strong> S(2,2) = [2,0,0; 0,2,0; 0,0,1]",
+              "<strong>Step 3 — Translation matrix:</strong> T(10,5) = [1,0,10; 0,1,5; 0,0,1]",
+              "<strong>Step 4 — Combined:</strong> M = T × S (translate AFTER scale, so T is on the LEFT)",
+              "<strong>Step 5 — Multiply:</strong> M = [2,0,10; 0,2,5; 0,0,1]",
+              "<strong>Step 6 — Apply:</strong> M × P = [2×2+0×3+10×1, 0×2+2×3+5×1, 1] = [14, 11, 1]",
+              "<strong>Step 7 — Final position:</strong> P' = (14, 11)",
+              "<strong>Verify:</strong> Scale first: (2,3)→(4,6). Then translate: (4+10, 6+5) = (14,11) ✓"
+            ],
+            "answer": "M = T×S = [2,0,10; 0,2,5; 0,0,1]. M × [2,3,1]ᵀ = [14, 11, 1]. Final: P'(14, 11). Verified: scale (2,3)→(4,6), translate (4+10, 6+5)=(14,11).",
+            "tip": "🎯 Show matrix multiplication step by step, then verify by doing it in parts (scale first, translate second)."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "title": "Question 4: Image Concepts",
+        "marks": 25,
+        "slides": [
+          { "src": "./images/q3_greyscale.png", "caption": "PDF Slide: Greyscale Image Representation" },
+          { "src": "./images/q4_digital_picture.png", "caption": "PDF Slide: Digital Picture — Monochrome" },
+          { "src": "./images/q4_quantisation.png", "caption": "PDF Slide: Quantisation Levels" },
+          { "src": "./images/q4_rgb_channels.png", "caption": "PDF Slide: RGB Colour Channels" },
+          { "src": "./images/q4_saturation.png", "caption": "PDF Slide: Colour Saturation" },
+          { "src": "./images/q4_colour_ops.png", "caption": "PDF Slide: Colour Operations" }
+        ],
+        "parts": [
+          {
+            "part": "a",
+            "marks": 6,
+            "question": "A grayscale image has a histogram concentrated between values 80–180. After Process 1, the histogram spans 0–255. After Process 2, the histogram shows only two spikes at 0 and 255. Describe each process.",
+            "steps": [
+              "<strong>Process 1:</strong> Histogram spread from narrow (80-180) to full range (0-255)",
+              "<strong>Name:</strong> This is CONTRAST STRETCHING (histogram stretching)",
+              "<strong>Formula:</strong> new = (old − 80) × 255/(180−80) = (old − 80) × 2.55",
+              "<strong>Process 2:</strong> All values collapsed to either 0 or 255 — only two spikes",
+              "<strong>Name:</strong> This is THRESHOLDING (binarization)",
+              "<strong>Formula:</strong> if pixel > threshold → 255, else → 0"
+            ],
+            "answer": "Process 1: Contrast stretching — linearly maps [80,180] to [0,255]. Formula: new = (old−80) × 255/100. Process 2: Thresholding — pixels below threshold become 0, above become 255.",
+            "tip": "🎯 Name each process precisely and write the mathematical formula for contrast stretching."
+          },
+          {
+            "part": "b",
+            "marks": 7,
+            "question": "Which process (contrast stretching vs thresholding) causes irreversible distortion? Explain with reference to information lost.",
+            "steps": [
+              "<strong>Contrast stretching:</strong> GENERALLY REVERSIBLE — it's a linear one-to-one mapping",
+              "<strong>Why reversible:</strong> Knowing the original range [80,180], you can reverse: old = new/2.55 + 80",
+              "<strong>Minor caveat:</strong> Some information lost due to rounding (integer quantization)",
+              "<strong>Thresholding:</strong> IRREVERSIBLE — it's a many-to-one mapping",
+              "<strong>Why irreversible:</strong> Pixels at 81, 100, 130, 180 could ALL become 255",
+              "<strong>Information lost:</strong> Original values are permanently destroyed — no way to recover",
+              "<strong>Key term:</strong> This is a 'many-to-one' mapping (multiple inputs → same output)"
+            ],
+            "answer": "Thresholding causes irreversible distortion — it's a many-to-one mapping where pixels at 81, 100, 130, 180 all become 255. Original values are permanently lost. Contrast stretching is generally reversible (one-to-one linear mapping).",
+            "tip": "🎯 Use the term 'many-to-one mapping' for thresholding vs 'one-to-one mapping' for stretching. This earns full marks."
+          },
+          {
+            "part": "c",
+            "marks": 6,
+            "question": "A grayscale enhancement converts pixel value 100 using: new = (old − min) × 255 / (max − min), where min=50, max=200. Calculate the new value and explain the purpose.",
+            "steps": [
+              "<strong>Step 1 — Substitute:</strong> new = (100 − 50) × 255 / (200 − 50)",
+              "<strong>Step 2 — Numerator:</strong> 50 × 255 = 12,750",
+              "<strong>Step 3 — Denominator:</strong> 200 − 50 = 150",
+              "<strong>Step 4 — Divide:</strong> 12,750 / 150 = <strong>85</strong>",
+              "<strong>Step 5 — New pixel value = 85</strong>",
+              "<strong>Step 6 — Purpose:</strong> This formula stretches pixel values from [50,200] to [0,255]",
+              "<strong>Step 7 — Benefit:</strong> Improves contrast by using the full intensity range available in 8-bit images"
+            ],
+            "answer": "new = (100−50) × 255/(200−50) = 50 × 255/150 = 12750/150 = 85. Purpose: contrast stretching — maps [min,max] to [0,255], improving contrast.",
+            "tip": "🎯 Show each arithmetic step clearly. State that the purpose is contrast stretching to utilize the full 0-255 range."
+          },
+          {
+            "part": "d",
+            "marks": 6,
+            "question": "A pixel has RGB values (188, 130, 95). Perform full saturation: remove the grey component and scale to maximum intensity. Show all steps.",
+            "steps": [
+              "<strong>Step 1 — Find minimum:</strong> min(188, 130, 95) = <strong>95</strong>",
+              "<strong>Step 2 — Subtract minimum</strong> (removes grey/achromatic component):",
+              "  R = 188 − 95 = <strong>93</strong>",
+              "  G = 130 − 95 = <strong>35</strong>",
+              "  B = 95 − 95 = <strong>0</strong>",
+              "<strong>Step 3 — After removing grey:</strong> (93, 35, 0)",
+              "<strong>Step 4 — Find max of result:</strong> max(93, 35, 0) = 93",
+              "<strong>Step 5 — Scale factor:</strong> 255 / 93 ≈ <strong>2.742</strong>",
+              "<strong>Step 6 — Apply scaling:</strong>",
+              "  R = 93 × 2.742 = <strong>255</strong>",
+              "  G = 35 × 2.742 = <strong>96</strong>",
+              "  B = 0 × 2.742 = <strong>0</strong>",
+              "<strong>Step 7 — Result:</strong> RGB(255, 96, 0) — a vivid orange 🟠",
+              "<strong>Step 8 — Verify:</strong> One channel=0, one channel=255 → confirms full saturation ✓"
+            ],
+            "answer": "Min=95. Subtract: (93,35,0). Scale: 255/93 ≈ 2.742. Final: (255, 96, 0) — vivid orange. Full saturation = at least one channel at 0 and one at 255.",
+            "tip": "🎯 Three clear steps: 1) Find min, 2) Subtract min from all, 3) Scale max to 255. State that full saturation means at least one channel at 0 and one at 255."
+          }
+        ]
+      }
+    ]
+  }
+}
