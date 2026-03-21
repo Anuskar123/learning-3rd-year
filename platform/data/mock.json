@@ -202,6 +202,7 @@
         "title": "Question 3: Graphics Manipulation",
         "marks": 25,
         "slides": [
+          { "src": "./images/q3_matrix_custom.png", "caption": "Actual Solution: Visualizing Coordinate Scaling & Translation" },
           { "src": "./images/q3_homogeneous.png", "caption": "PDF Slide: Homogeneous Coordinates" },
           { "src": "./images/q3_homogeneous_matrices.png", "caption": "PDF Slide: Translation, Scaling, Rotation Matrices" },
           { "src": "./images/q3_compound.png", "caption": "PDF Slide: Compound Transformations" },
@@ -295,6 +296,7 @@
         "title": "Question 4: Image Concepts",
         "marks": 25,
         "slides": [
+          { "src": "./images/q4_saturation_custom.png", "caption": "Actual Solution: Visualizing Step-by-Step Color Saturation" },
           { "src": "./images/q3_greyscale.png", "caption": "PDF Slide: Greyscale Image Representation" },
           { "src": "./images/q4_digital_picture.png", "caption": "PDF Slide: Digital Picture — Monochrome" },
           { "src": "./images/q4_quantisation.png", "caption": "PDF Slide: Quantisation Levels" },
